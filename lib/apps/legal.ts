@@ -10,7 +10,6 @@ export type LegalDoc = { title: string; h1: string; description: string; intro: 
 
 const GOOGLE = { t: "Google Privacy Policy", url: "https://policies.google.com/privacy" };
 const HF = { t: "Hugging Face Privacy Policy", url: "https://huggingface.co/privacy" };
-const SUPA = { t: "Supabase Privacy Policy", url: "https://supabase.com/privacy" };
 const NTFY = { t: "ntfy Privacy Policy", url: "https://docs.ntfy.sh/privacy/" };
 const MAIL = site.email;
 const ME = site.author.name;
@@ -50,10 +49,10 @@ const PRIVACY: Record<AppId, Record<Locale, LegalDoc>> = {
       intro: "In breve: immagini, suoni e scansioni restano sul tuo telefono. Fuori vanno solo gli avvisi di testo, e solo se attivi tu le funzioni che li inviano. Niente pubblicità, niente statistiche d'uso, niente tracciamento.",
       blocks: [
         owner("it"),
-        { h: "Dati che restano sul telefono", p: ["Vengono elaborati e salvati solo sul dispositivo. Io non li ricevo e non posso vederli."], ul: ["Immagini della fotocamera, foto degli eventi e scatti notturni.", "Dati di profondità del LiDAR o di ARCore, piante e scansioni.", "Audio del microfono: si analizza al volo, non si registra. Resta solo il nome del suono riconosciuto; il parlato viene annotato come \"voce\".", "Riepiloghi, impostazioni e nomi che dai a stanze e dispositivi."] },
+        { h: "Dati che restano sul telefono", p: ["Vengono elaborati e salvati solo sul dispositivo. Io non li ricevo e non posso vederli."], ul: ["Immagini della fotocamera, foto e video degli eventi, scatti notturni.", "Dati di profondità del LiDAR o di ARCore, piante e scansioni.", "Audio del microfono, solo se attivi i suoni: resta il nome del rumore riconosciuto con un breve clip. Il parlato viene annotato come \"voce\" e il suo audio non viene salvato.", "Riepiloghi, impostazioni e nomi che dai a stanze e dispositivi."] },
         { h: "Avvisi sul Wi-Fi di casa", p: ["Se inserisci lo stesso codice su più dispositivi, questi si scambiano direttamente sulla rete locale il testo dell'avviso, il nome del dispositivo, lo stato della guardia e la batteria. I messaggi sono firmati con il codice di casa e non passano da internet."] },
-        { h: "Account facoltativo, per gli avvisi fuori casa", p: ["Se crei un account, su un database ospitato da Supabase nell'Unione europea (Irlanda) vengono salvati:"], ul: ["Email e password, quest'ultima solo in forma cifrata non reversibile.", "Nome e identificativo casuale dei dispositivi, stato della guardia, batteria, ultimo collegamento.", "Testo, nome del dispositivo e orario degli avvisi. Mai immagini o audio."], links: [SUPA] },
-        { h: "Conservazione e cancellazione", p: [`I dati sul telefono si cancellano dall'app o disinstallandola. Dispositivi e avvisi dell'account restano finché l'account esiste. Per cancellare i dati o l'intero account scrivi a ${MAIL} dall'indirizzo registrato: lo faccio entro 30 giorni.`, "L'account è lo stesso di SplitVote, un altro mio progetto: puoi chiedere di cancellare solo i dati di GhostLidar o tutto."] },
+        { h: "Conservazione e cancellazione", p: ["I dati si cancellano dall'app o disinstallandola. L'archivio tiene al massimo 14 notti: quando ne arriva una nuova la più vecchia viene eliminata. Non esiste un account e io non ho copie da cancellare."] },
+        { h: "Acquisto della versione completa", p: ["Pagamento e rimborso li gestiscono Apple o Google con il tuo account dello store. Io vedo solo dati di vendita aggregati e, per gli ordini Google Play, i dettagli che Google mostra allo sviluppatore. La libreria di pagamento di Google può inviarle dati tecnici sul funzionamento."], links: [GOOGLE] },
         { h: "Notifiche tramite ntfy, facoltative", p: ["Se le attivi, il testo dell'avviso passa da ntfy.sh, un servizio di terzi. Chi conosce il nome del canale può leggerlo: trattalo come una password."], links: [NTFY] },
         { h: "Fotocamera, microfono e altri permessi", ul: ["Fotocamera: guardia, visore e scansione.", "Microfono: suoni durante la guardia e sonar, solo se li attivi.", "Notifiche: avvisi e lavoro in corso.", "Rete locale: collegamento con gli altri dispositivi."] },
         { h: "ARCore", p: [arcore.it], links: [GOOGLE] },
@@ -69,10 +68,10 @@ const PRIVACY: Record<AppId, Record<Locale, LegalDoc>> = {
       intro: "In short: pictures, sounds and scans stay on your phone. Only text alerts leave it, and only if you turn on the features that send them. No ads, no usage analytics, no tracking.",
       blocks: [
         owner("en"),
-        { h: "Data that stays on the phone", p: ["It is processed and stored on the device only. I do not receive it and cannot see it."], ul: ["Camera images, event photos and night shots.", "Depth data from LiDAR or ARCore, floor plans and scans.", "Microphone audio: analysed on the fly, not recorded. Only the name of the recognised sound is kept; speech is noted as \"voice\".", "Summaries, settings and the names you give to rooms and devices."] },
+        { h: "Data that stays on the phone", p: ["It is processed and stored on the device only. I do not receive it and cannot see it."], ul: ["Camera images, event photos and videos, night shots.", "Depth data from LiDAR or ARCore, floor plans and scans.", "Microphone audio, only if you turn sounds on: the name of the recognised noise is kept with a short clip. Speech is noted as \"voice\" and its audio is not saved.", "Summaries, settings and the names you give to rooms and devices."] },
         { h: "Alerts over your home Wi-Fi", p: ["If you enter the same code on several devices, they exchange the alert text, the device name, the guard status and the battery level directly over the local network. Messages are signed with the home code and do not go through the internet."] },
-        { h: "Optional account, for alerts away from home", p: ["If you create an account, a database hosted by Supabase in the European Union (Ireland) stores:"], ul: ["Email and password, the latter only as an irreversible hash.", "Device name and random identifier, guard status, battery level, last connection.", "Text, device name and time of alerts. Never pictures or audio."], links: [SUPA] },
-        { h: "Retention and deletion", p: [`Data on the phone is deleted from the app or by uninstalling it. Account devices and alerts are kept as long as the account exists. To delete the data or the whole account write to ${MAIL} from the registered address: I do it within 30 days.`, "The account is shared with SplitVote, another project of mine: you can ask me to delete only the GhostLidar data or everything."] },
+        { h: "Retention and deletion", p: ["Data is deleted from the app or by uninstalling it. The archive keeps 14 nights at most: when a new one arrives the oldest is removed. There is no account and I hold no copies to delete."] },
+        { h: "Buying the full version", p: ["Payment and refunds are handled by Apple or Google with your store account. I only see aggregated sales data and, for Google Play orders, the details Google shows to developers. Google's billing library may send it technical data about how it works."], links: [GOOGLE] },
         { h: "Notifications through ntfy, optional", p: ["If you turn them on, the alert text goes through ntfy.sh, a third-party service. Anyone who knows the channel name can read it: treat it like a password."], links: [NTFY] },
         { h: "Camera, microphone and other permissions", ul: ["Camera: guard, visor and scanning.", "Microphone: sounds during the guard and sonar, only if you turn them on.", "Notifications: alerts and work in progress.", "Local network: connection with your other devices."] },
         { h: "ARCore", p: [arcore.en], links: [GOOGLE] },
@@ -96,6 +95,7 @@ const PRIVACY: Record<AppId, Record<Locale, LegalDoc>> = {
         { h: "Condivisione ed esportazione", p: ["Un file esce dall'app solo quando lo esporti o lo condividi tu, verso la destinazione che scegli."] },
         { h: "Permessi", ul: ["Fotocamera: scansione e foto.", "Notifiche: avanzamento dei lavori lunghi.", "Internet: solo per i servizi IA che accendi e per scaricare ciò che chiedi."] },
         { h: "ARCore", p: [arcore.it], links: [GOOGLE] },
+        { h: "Acquisto della versione completa", p: ["Pagamento e rimborso li gestiscono Apple o Google con il tuo account dello store. Io vedo solo dati di vendita aggregati e, per gli ordini Google Play, i dettagli che Google mostra allo sviluppatore. La libreria di pagamento di Google può inviarle dati tecnici sul funzionamento."], links: [GOOGLE] },
         { h: "Conservazione e cancellazione", p: ["Elimini una scansione dalla galleria, o tutto disinstallando l'app. Non ho copie da cancellare."] },
         { h: "Basi giuridiche", p: ["L'esecuzione del servizio che chiedi per le funzioni dell'app; il tuo consenso per permessi e servizi esterni, che puoi revocare spegnendoli."] },
         rights("it"), kids("it"), change("it"),
@@ -114,6 +114,7 @@ const PRIVACY: Record<AppId, Record<Locale, LegalDoc>> = {
         { h: "Sharing and export", p: ["A file leaves the app only when you export or share it, to the destination you choose."] },
         { h: "Permissions", ul: ["Camera: scanning and photos.", "Notifications: progress of long jobs.", "Internet: only for the AI services you turn on and to download what you ask for."] },
         { h: "ARCore", p: [arcore.en], links: [GOOGLE] },
+        { h: "Buying the full version", p: ["Payment and refunds are handled by Apple or Google with your store account. I only see aggregated sales data and, for Google Play orders, the details Google shows to developers. Google's billing library may send it technical data about how it works."], links: [GOOGLE] },
         { h: "Retention and deletion", p: ["Delete a scan from the gallery, or everything by uninstalling the app. I hold no copies to delete."] },
         { h: "Legal bases", p: ["Providing the service you ask for, for the features of the app; your consent for permissions and external services, which you can withdraw by turning them off."] },
         rights("en"), kids("en"), change("en"),
@@ -145,7 +146,7 @@ function terms(id: AppId, l: Locale): LegalDoc {
           ghost
             ? { h: "Misure", p: ["Lati, metri quadri e metri cubi sono indicativi e non sostituiscono un rilievo tecnico, una perizia o una visura catastale."] }
             : { h: "Servizi di terzi", p: ["La creazione con IA usa servizi gratuiti di terzi, soggetti alle loro condizioni. Possono cambiare, rallentare o chiudere. Non fanno parte di ciò che paghi con l'app."] },
-          { h: "Prezzo, pagamenti e rimborsi", p: ["L'app si paga una volta. Il pagamento e i rimborsi sono gestiti da Apple o da Google secondo le loro regole. Restano fermi i diritti che la legge ti dà come consumatore, compresa la garanzia legale di conformità."] },
+          { h: "Prezzo, pagamenti e rimborsi", p: ["L'app si scarica gratis. La versione completa è un acquisto unico facoltativo, valido sui dispositivi collegati allo stesso account dello store. Il pagamento e i rimborsi sono gestiti da Apple o da Google secondo le loro regole. Restano fermi i diritti che la legge ti dà come consumatore, compresa la garanzia legale di conformità."] },
           { h: "Responsabilità", p: ["Curo l'app con attenzione ma non posso garantire che sia priva di errori o sempre disponibile. Nei limiti consentiti dalla legge non rispondo dei danni indiretti derivanti dall'uso. Nulla di quanto scritto qui limita la responsabilità per dolo, colpa grave o danni alla persona, né i diritti inderogabili dei consumatori."] },
           { h: "Componenti di terzi", p: ["L'app contiene software libero, elencato con le relative licenze al suo interno. " + arcore.it] },
           { h: "Legge applicabile", p: ["Si applica la legge italiana. Se sei un consumatore, valgono anche le tutele del Paese in cui vivi e la competenza del giudice del tuo luogo di residenza."] },
@@ -169,7 +170,7 @@ function terms(id: AppId, l: Locale): LegalDoc {
           ghost
             ? { h: "Measurements", p: ["Sides, square metres and cubic metres are indicative and do not replace a technical survey, an appraisal or land registry records."] }
             : { h: "Third-party services", p: ["Creation with AI uses free third-party services, subject to their own terms. They may change, slow down or close. They are not part of what you pay for with the app."] },
-          { h: "Price, payments and refunds", p: ["You pay for the app once. Payment and refunds are handled by Apple or Google under their rules. Your statutory rights as a consumer remain unaffected, including the legal guarantee of conformity."] },
+          { h: "Price, payments and refunds", p: ["The app is free to download. The full version is an optional one-time purchase, valid on devices signed in to the same store account. Payment and refunds are handled by Apple or Google under their rules. Your statutory rights as a consumer remain unaffected, including the legal guarantee of conformity."] },
           { h: "Liability", p: ["I look after the app with care but cannot guarantee that it is free of errors or always available. To the extent permitted by law I am not liable for indirect damage arising from its use. Nothing here limits liability for wilful misconduct, gross negligence or personal injury, or mandatory consumer rights."] },
           { h: "Third-party components", p: ["The app contains open-source software, listed with its licences inside the app. " + arcore.en] },
           { h: "Governing law", p: ["Italian law applies. If you are a consumer, the protections of the country you live in and the jurisdiction of your local courts apply as well."] },

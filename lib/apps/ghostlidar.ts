@@ -12,19 +12,22 @@ export const ghostlidar: AppInfo = {
     it: {
       title: "GhostLidar: sorveglianza e visione notturna",
       description:
-        "Un telefono di riserva sorveglia casa di notte, vede quasi al buio e spiega cosa si è mosso. Pianta con m² e m³, sonar sperimentale, zero abbonamenti.",
+        "Un telefono di riserva sorveglia casa di notte, vede quasi al buio e spiega cosa si è mosso, con video. Gratis da provare, nessun abbonamento.",
       h1: "La casa di notte, spiegata dal telefono.",
       lead:
         "GhostLidar trasforma un telefono fermo in una guardia che non registra e basta: guarda, ascolta, confronta e al mattino ti dice cosa è successo, con la causa più probabile e quanto fidarsi.",
       answer:
         "GhostLidar è un'app per iPhone, iPad e Android che sorveglia una stanza con fotocamera, microfono e, dove c'è, LiDAR. Riconosce persone, animali, fari e suoni, disegna la pianta della casa con le misure e segue i movimenti da una stanza all'altra. L'analisi avviene sul telefono e non richiede abbonamento.",
       features: [
-        { t: "Guardia notturna", d: "Ogni evento ha orario, durata, foto e una spiegazione: gatto, fari di un'auto, tenda, persona. Ciò che non si spiega resta segnato da rivedere." },
+        { t: "Guardia notturna", d: "Ogni evento ha orario, durata, video e una spiegazione: gatto, fari di un'auto, tenda, persona. Ciò che non si spiega resta segnato da rivedere." },
         { t: "Visore al buio", d: "Somma decine di fotogrammi, compensa la mano che trema ed evidenzia ciò che si muove. Con il LiDAR vede anche nel buio completo." },
         { t: "Pianta con le misure", d: "Lati, altezza, metri quadri, metri cubi, perimetro e superficie delle pareti, su più piani, con scale e arredi." },
         { t: "Più telefoni, una casa", d: "I dispositivi si scambiano solo gli avvisi sul Wi-Fi di casa. Sulla pianta vedi il percorso di chi si è spostato." },
         { t: "Sonar sperimentale", d: "Altoparlante e microfoni sentono se qualcosa si muove, a che distanza e da che lato, fino a circa 4 metri." },
         { t: "Sensori Raspberry", d: "Un Raspberry Pi con sensore di movimento, contatto porta o radar entra nella rete come un altro telefono." },
+        { t: "Film della notte", d: "I momenti della notte diventano un video verticale di mezzo minuto con orari e cause, da tenere o condividere." },
+        { t: "Zone e orario", d: "Escludi una tenda o la TV toccando le caselle sull'immagine. La guardia può partire e fermarsi da sola ogni notte." },
+        { t: "Pianta per il CAD", d: "Esporti in PDF, immagine o DXF, che si apre con AutoCAD, LibreCAD e altri programmi, con muri, porte e finestre su livelli separati." },
       ],
       shots: [
         { file: "visore", alt: "Visore notturno di GhostLidar: un gatto in salotto evidenziato da un contorno arancione su immagine verde", cap: "Visore, con bersaglio in movimento" },
@@ -48,8 +51,8 @@ export const ghostlidar: AppInfo = {
           caption: "Misure mie su scene simulate con rumore di sensore e tremolio della mano; 1 significa identica. Su una stanza vera il risultato dipende dal telefono e da quanta luce c'è.",
         },
         {
-          t: "Riconoscere i suoni senza registrarli",
-          d: "Il microfono ascolta a pezzi di qualche secondo e una rete neurale li classifica sul telefono: vetro, passi, porta, pianto, cane. Se sente parlare annota solo \"voce\". Nessun file audio viene salvato.",
+          t: "Riconoscere i suoni, non le parole",
+          d: "Il microfono ascolta a pezzi di qualche secondo e una rete neurale li classifica sul telefono: vetro, passi, porta, pianto, cane. Se sente parlare annota solo \"voce\". Dei rumori riconosciuti resta un breve clip sul telefono, così puoi riascoltarli; del parlato no.",
           figure: "sounds",
           caption: "Test mio su 294 clip della raccolta pubblica ESC-50. Le categorie sono state messe a punto sulle stesse clip: su suoni mai sentiti aspettati qualcosa in meno.",
         },
@@ -78,14 +81,14 @@ export const ghostlidar: AppInfo = {
       privacy: [
         "Immagini e suoni si analizzano sul telefono e non vengono caricati.",
         "Tra i telefoni viaggiano solo gli avvisi: testo, nome del dispositivo, batteria.",
-        "L'account serve solo per gli avvisi fuori casa ed è facoltativo.",
+        "Non esiste un account: per gli avvisi fuori casa puoi accendere ntfy, che trasmette solo il testo.",
         "Nessuna pubblicità e nessun tracciamento.",
       ],
       faq: [
         { q: "GhostLidar trova i fantasmi?", a: "No, e non lo promette. Cerca spiegazioni normali per ciò che si muove o fa rumore di notte: animali, fari, correnti d'aria, persone. Quello che non riesce a spiegare lo segnala come da rivedere, con foto e orario." },
         { q: "Serve un iPhone con LiDAR?", a: "No. Guardia, visore, riepilogo e rete tra telefoni funzionano con la sola fotocamera, anche su Android. Il LiDAR aggiunge la visione nel buio completo e la scansione guidata delle stanze su iPhone." },
-        { q: "Le riprese finiscono su internet?", a: "No. Foto e analisi restano sul telefono che sorveglia. Agli altri dispositivi arriva solo l'avviso testuale." },
-        { q: "Quanto costa GhostLidar?", a: "Il prezzo di lancio previsto è 4,99 euro, una volta sola, poi 9,99 euro. Non ci sono abbonamenti né acquisti nell'app." },
+        { q: "Le riprese finiscono su internet?", a: "No. Foto, video e analisi restano sul telefono che sorveglia. Agli altri dispositivi arriva solo l'avviso testuale." },
+        { q: "Quanto costa GhostLidar?", a: "Si scarica gratis e la guardia, i video, il visore e gli avvisi di caduta restano gratuiti, senza pubblicità. La versione completa aggiunge archivio di 14 notti, orario automatico, più piani ed esportazione della pianta: al lancio 4,99 euro, una volta sola, poi 9,99 euro. Non ci sono abbonamenti." },
         { q: "Quanto sono precise le misure delle stanze?", a: "Dipende dal telefono e da come scansioni. Uno studio indipendente sul LiDAR dell'iPhone 12 Pro riporta circa 1 centimetro su oggetti oltre i 10 centimetri. Per una stanza intera aspettati qualche centimetro e controlla con un metro ciò che conta." },
         { q: "Quanta batteria consuma una notte?", a: "Il telefono va tenuto collegato alla corrente: la fotocamera resta accesa per ore e l'app è pensata per lavorare così." },
       ],
@@ -95,19 +98,22 @@ export const ghostlidar: AppInfo = {
     en: {
       title: "GhostLidar: home watch and night vision",
       description:
-        "A spare phone watches your home at night, sees in near darkness and explains what moved. Floor plan with m² and m³, experimental sonar, no subscription.",
+        "A spare phone watches your home at night, sees in near darkness and explains what moved, with video. Free to try, one optional purchase, no subscription.",
       h1: "Your home at night, explained by your phone.",
       lead:
         "GhostLidar turns a phone on a stand into a guard that does more than record: it watches, listens, compares, and in the morning tells you what happened, with the likeliest cause and how far to trust it.",
       answer:
         "GhostLidar is an app for iPhone, iPad and Android that watches a room with the camera, the microphone and, where available, LiDAR. It recognises people, animals, headlights and sounds, draws a measured floor plan and follows movement from room to room. Analysis runs on the phone and needs no subscription.",
       features: [
-        { t: "Night guard", d: "Every event has a time, a duration, a photo and an explanation: cat, headlights, curtain, person. Whatever stays unexplained is marked for review." },
+        { t: "Night guard", d: "Every event has a time, a duration, a video and an explanation: cat, headlights, curtain, person. Whatever stays unexplained is marked for review." },
         { t: "Dark visor", d: "Stacks dozens of frames, corrects a shaky hand and outlines whatever moves. With LiDAR it also sees in total darkness." },
         { t: "Measured floor plan", d: "Sides, height, square metres, cubic metres, perimeter and wall surface, over several floors, with stairs and furniture." },
         { t: "Several phones, one home", d: "Devices exchange alerts only, over your home Wi-Fi. The plan shows the path of whoever moved." },
         { t: "Experimental sonar", d: "Speaker and microphones feel whether something moves, how far away and on which side, up to about 4 metres." },
         { t: "Raspberry sensors", d: "A Raspberry Pi with a motion sensor, a door contact or a radar joins the network like another phone." },
+        { t: "Night film", d: "The moments of the night become a half-minute vertical video with times and causes, to keep or to share." },
+        { t: "Zones and schedule", d: "Leave out a curtain or the TV by tapping squares on the image. The guard can start and stop by itself every night." },
+        { t: "Floor plan for CAD", d: "Export as PDF, image or DXF, which opens in AutoCAD, LibreCAD and other programs, with walls, doors and windows on separate layers." },
       ],
       shots: [
         { file: "visore", alt: "GhostLidar night visor: a cat in a living room outlined in orange on a green image", cap: "Visor with a moving target" },
@@ -131,8 +137,8 @@ export const ghostlidar: AppInfo = {
           caption: "My own measurements on simulated scenes with sensor noise and hand shake; 1 means identical. In a real room the result depends on the phone and on the light.",
         },
         {
-          t: "Recognising sounds without recording them",
-          d: "The microphone listens in chunks of a few seconds and a neural network labels them on the phone: glass, footsteps, door, crying, dog. When it hears speech it only notes \"voice\". No audio file is saved.",
+          t: "Recognising sounds, not words",
+          d: "The microphone listens in chunks of a few seconds and a neural network labels them on the phone: glass, footsteps, door, crying, dog. When it hears speech it only notes \"voice\". A short clip of each recognised noise stays on the phone so you can play it back; speech is never kept.",
           figure: "sounds",
           caption: "My own test on 294 clips from the public ESC-50 set. The categories were tuned on the same clips: expect somewhat less on sounds it has never heard.",
         },
@@ -161,14 +167,14 @@ export const ghostlidar: AppInfo = {
       privacy: [
         "Pictures and sounds are analysed on the phone and never uploaded.",
         "Only alerts travel between phones: text, device name, battery level.",
-        "An account is only for alerts away from home, and it is optional.",
+        "There is no account: for alerts away from home you can turn on ntfy, which carries the text only.",
         "No ads and no tracking.",
       ],
       faq: [
         { q: "Does GhostLidar find ghosts?", a: "No, and it does not claim to. It looks for ordinary explanations of what moves or makes noise at night: animals, headlights, draughts, people. Whatever it cannot explain is marked for review, with a photo and a time." },
         { q: "Do I need an iPhone with LiDAR?", a: "No. Guard, visor, summary and the phone network work with the camera alone, on Android too. LiDAR adds vision in total darkness and guided room scanning on iPhone." },
-        { q: "Does footage end up on the internet?", a: "No. Photos and analysis stay on the phone that is watching. Other devices only receive the text alert." },
-        { q: "How much does GhostLidar cost?", a: "The planned launch price is 4.99 euros, paid once, then 9.99 euros. There are no subscriptions and no in-app purchases." },
+        { q: "Does footage end up on the internet?", a: "No. Photos, videos and analysis stay on the phone that is watching. Other devices only receive the text alert." },
+        { q: "How much does GhostLidar cost?", a: "It is free to download, and the guard, the videos, the visor and the fall alerts stay free, with no ads. The full version adds a 14-night archive, an automatic schedule, several floors and floor plan export: 4.99 euros at launch, paid once, then 9.99 euros. There are no subscriptions." },
         { q: "How accurate are the room measurements?", a: "It depends on the phone and on how you scan. An independent study of the iPhone 12 Pro LiDAR reports about 1 centimetre on objects larger than 10 centimetres. For a whole room expect a few centimetres and check what matters with a tape." },
         { q: "How much battery does a night take?", a: "Keep the phone plugged in: the camera stays on for hours and the app is designed to work that way." },
       ],

@@ -13,13 +13,13 @@ import { getLocalePath, site, type Locale } from "@/lib/site";
 const T = {
   it: {
     soon: "In arrivo", live: "Disponibile", answer: "In breve", features: "Cosa fa", shots: "Schermate", shotsNote: "Schermate reali dell'app con stanze, eventi e modelli dimostrativi.",
-    how: "Come funziona", limits: "Cosa non fa", specs: "Requisiti", price: "Prezzo", once: "una volta sola", later: (v: string) => `Prezzo di lancio, poi ${v}. Nessun abbonamento, nessun acquisto nell'app.`,
+    how: "Come funziona", limits: "Cosa non fa", specs: "Requisiti", price: "Prezzo", once: "una volta sola", free: "Gratis da provare", later: (v: string) => `Si scarica gratis. Questo è il prezzo di lancio della versione completa, poi ${v}. Nessun abbonamento, nessuna pubblicità.`,
     notYet: "L'app non è ancora sugli store. Il prezzo è quello previsto per il lancio.", privacy: "I tuoi dati", more: "Informativa completa", studies: "Studi e fonti", faq: "Domande frequenti", posts: "Dal blog",
     links: { privacy: "Privacy", terms: "Termini d'uso", support: "Assistenza" }, apple: "Scarica su App Store", google: "Scarica su Google Play", updated: "Aggiornata il", other: "L'altra app",
   },
   en: {
     soon: "Coming soon", live: "Available", answer: "In short", features: "What it does", shots: "Screens", shotsNote: "Real app screens with demo rooms, events and models.",
-    how: "How it works", limits: "What it does not do", specs: "Requirements", price: "Price", once: "paid once", later: (v: string) => `Launch price, then ${v}. No subscription, no in-app purchases.`,
+    how: "How it works", limits: "What it does not do", specs: "Requirements", price: "Price", once: "paid once", free: "Free to try", later: (v: string) => `Free to download. This is the launch price of the full version, then ${v}. No subscription, no ads.`,
     notYet: "The app is not on the stores yet. This is the price planned for launch.", privacy: "Your data", more: "Full privacy policy", studies: "Studies and sources", faq: "Frequently asked questions", posts: "From the blog",
     links: { privacy: "Privacy", terms: "Terms of use", support: "Support" }, apple: "Download on the App Store", google: "Get it on Google Play", updated: "Updated on", other: "The other app",
   },
@@ -92,7 +92,7 @@ export async function AppPage({ id, locale }: { id: AppId; locale: Locale }) {
             <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginTop: 26, alignItems: "center" }}>
               {a.stores.apple ? <a href={a.stores.apple} className="fn-app-cta">{t.apple}</a> : null}
               {a.stores.google ? <a href={a.stores.google} className="fn-app-cta">{t.google}</a> : null}
-              {live ? null : <a href="#prezzo" className="fn-app-cta">{euro(a.price.launch, locale)}, {t.once}</a>}
+              {live ? null : <a href="#prezzo" className="fn-app-cta">{t.free}</a>}
               <a href="#come" style={{ ...link, fontWeight: 500 }}>{t.how}</a>
             </div>
           </div>
@@ -177,7 +177,7 @@ export async function AppPage({ id, locale }: { id: AppId; locale: Locale }) {
         <div className="fn-app-two" style={{ marginTop: "clamp(56px, 9vw, 104px)" }}>
           <section id="prezzo" aria-labelledby="prezzo-t" style={{ ...card, scrollMarginTop: 110 }}>
             <h2 id="prezzo-t" style={{ ...h2, fontSize: 28 }}>{t.price}</h2>
-            <p style={{ margin: "0 0 10px", fontSize: "clamp(40px, 6vw, 58px)", fontWeight: 600, letterSpacing: "-0.04em", lineHeight: 1 }}>{euro(a.price.launch, locale)}</p>
+            <p style={{ margin: "0 0 10px", fontSize: "clamp(40px, 6vw, 58px)", fontWeight: 600, letterSpacing: "-0.04em", lineHeight: 1 }}>{euro(a.price.launch, locale)}<span style={{ fontSize: ".32em", fontWeight: 500, letterSpacing: 0, marginLeft: 10 }}>{t.once}</span></p>
             <p style={body}>{t.later(euro(a.price.later, locale))}</p>
             {live ? null : <p style={{ ...body, marginTop: 10, fontSize: 14.5, color: "var(--color-dim)" }}>{t.notYet}</p>}
           </section>

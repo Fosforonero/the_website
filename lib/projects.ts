@@ -61,12 +61,12 @@ const allProjects: Project[] = [
       it: {
         tagline: "Uno studio 3D nel telefono: scansiona, ripara, stampa.",
         description:
-          "Scanner 3D per iPhone, iPad e Android: persone con scheletro, oggetti, natura e stanze. Chiude i buchi, controlla lo spessore per la stampa 3D, crea scene fotorealistiche ed esporta in GLB, OBJ, STL e PLY. Pagamento unico, nessun account.",
+          "Scanner 3D per iPhone, iPad e Android: persone con scheletro, oggetti, natura e stanze. Chiude i buchi, controlla lo spessore per la stampa 3D, crea scene fotorealistiche ed esporta in GLB, OBJ, STL e PLY. Gratis da provare, nessun account.",
       },
       en: {
         tagline: "A 3D studio in your phone: scan, repair, print.",
         description:
-          "3D scanner for iPhone, iPad and Android: people with a skeleton, objects, nature and rooms. Closes holes, checks thickness for 3D printing, builds photorealistic scenes and exports GLB, OBJ, STL and PLY. Pay once, no account.",
+          "3D scanner for iPhone, iPad and Android: people with a skeleton, objects, nature and rooms. Closes holes, checks thickness for 3D printing, builds photorealistic scenes and exports GLB, OBJ, STL and PLY. Free to try, no account.",
       },
     },
   },

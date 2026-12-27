@@ -28,7 +28,7 @@ export async function GET() {
     ...Object.values(apps).flatMap((a) => [
       `### ${a.name}`,
       a.copy.en.answer,
-      `- Status: ${isLive(a) ? "on the stores" : "not yet on the stores"}. ${isLive(a) ? "Price" : "Planned launch price"}: ${euro(a.price.launch, "en")}, paid once.`,
+      `- Status: ${isLive(a) ? "on the stores" : "not yet on the stores"}. ${isLive(a) ? "Price" : "Planned launch price"}: free to download, full version ${euro(a.price.launch, "en")}, paid once.`,
       `- Page IT: ${site.url}${appPath(a.id, "it")}`,
       `- Page EN: ${site.url}${appPath(a.id, "en")}`,
       `- Privacy EN: ${site.url}${appPath(a.id, "en", "privacy")}`,

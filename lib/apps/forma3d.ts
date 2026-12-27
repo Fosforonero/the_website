@@ -12,12 +12,12 @@ export const forma3d: AppInfo = {
     it: {
       title: "Forma3D: scanner 3D e studio di stampa",
       description:
-        "Scansiona persone, oggetti, natura e stanze con iPhone e Android, ripara il modello per la stampa 3D, esporta GLB, STL, OBJ e PLY. Pagamento unico.",
+        "Scansiona persone, oggetti, natura e stanze con iPhone e Android, ripara il modello per la stampa 3D, esporta GLB, STL, OBJ e PLY. Gratis da provare.",
       h1: "Uno studio 3D nel telefono.",
       lead:
         "Forma3D prende ciò che hai davanti e lo trasforma in un modello che puoi girare, misurare, riparare, stampare e portare in Blender. La scansione e la ricostruzione avvengono sul telefono.",
       answer:
-        "Forma3D è un'app per iPhone, iPad e Android che scansiona persone, oggetti, natura e stanze in 3D con LiDAR o fotocamera. Chiude i buchi, controlla lo spessore per la stampa 3D, crea scene fotorealistiche ed esporta in GLB, OBJ, STL e PLY. Si paga una volta, senza abbonamento.",
+        "Forma3D è un'app per iPhone, iPad e Android che scansiona persone, oggetti, natura e stanze in 3D con LiDAR o fotocamera. Chiude i buchi, controlla lo spessore per la stampa 3D, crea scene fotorealistiche ed esporta in GLB, OBJ, STL e PLY. È gratis da provare e la versione completa si paga una volta, senza abbonamento.",
       features: [
         { t: "Persone con scheletro", d: "Un giro per il corpo, poi testa, mani e piedi. Il modello esce con le articolazioni, pronto da animare." },
         { t: "Oggetti e natura", d: "Da venti centimetri a un tronco d'albero. L'app mostra in rosso e giallo cosa ripassare mentre scansioni." },
@@ -25,6 +25,9 @@ export const forma3d: AppInfo = {
         { t: "Scene fotorealistiche", d: "Il gaussian splatting si calcola sul telefono: riflessi e foglie che una superficie normale non sa rendere." },
         { t: "Migliora il modello", d: "Reti neurali locali rifiniscono texture e profondità usando i processori dedicati del telefono, quando ci sono." },
         { t: "Crea da un testo", d: "Facoltativo: una descrizione o una foto diventa un modello tramite servizi esterni, solo dopo la tua conferma." },
+        { t: "Video del modello", d: "Nove secondi, verticale o quadrato: il modello appare in reticolo, passa ai raggi X e prende colore mentre gira." },
+        { t: "Modello a cubetti", d: "La scansione diventa un file .schem per i giochi a blocchi, con WorldEdit o Litematica, oppure .vox per MagicaVoxel." },
+        { t: "Ottimizza", d: "Toglie i triangoli dove la superficie è piatta e misura lo scarto: in una mia prova da 360.000 a 3.550, con uno spostamento massimo dello 0,15%. L'IA del telefono protegge i dettagli, e si può spegnere." },
       ],
       shots: [
         { file: "stanza", alt: "Modello 3D di un salotto nel visualizzatore di Forma3D con divano blu, tavolino e finestra", cap: "Una stanza nel visualizzatore" },
@@ -76,7 +79,7 @@ export const forma3d: AppInfo = {
         { q: "Serve il LiDAR per fare una scansione 3D?", a: "Su iPhone la scansione dal vivo richiede un modello con LiDAR. Su Android l'app usa la profondità di ARCore e la completa con una rete neurale, quindi il LiDAR non serve ma servono luce e superfici con un minimo di disegno." },
         { q: "Posso stampare in 3D le scansioni?", a: "Sì. L'app chiude i buchi, controlla spessori e appoggio ed esporta in STL, il formato che tutti i programmi di stampa aprono." },
         { q: "Funziona con Blender?", a: "Sì. Esporta in GLB con texture e, per le persone, con lo scheletro già dentro. Accetta anche OBJ e PLY." },
-        { q: "Quanto costa Forma3D?", a: "Il prezzo di lancio previsto è 9,99 euro, una volta sola, poi 19,99 euro. Niente abbonamento, niente limiti di esportazione." },
+        { q: "Quanto costa Forma3D?", a: "Si scarica gratis: scansioni senza limite, esportazione GLB e video sono inclusi, senza pubblicità. La versione completa aggiunge stampa 3D, OBJ, PLY, STL, Blender, cubetti, ottimizzazione e miglioramento con l'IA: tre prove gratuite, poi 9,99 euro al lancio, una volta sola, e in seguito 19,99 euro. Niente abbonamento." },
         { q: "Le mie scansioni vengono caricate online?", a: "No. Tutto resta sul telefono. Fa eccezione la creazione da testo o da foto, che è spenta di partenza e chiede conferma a ogni invio." },
         { q: "Che differenza c'è con GhostLidar?", a: "Forma3D crea modelli da guardare, stampare e modificare. GhostLidar sorveglia la casa e disegna la pianta con le misure. Le scansioni passano da una all'altra." },
       ],
@@ -86,12 +89,12 @@ export const forma3d: AppInfo = {
     en: {
       title: "Forma3D: 3D scanner and print studio",
       description:
-        "Scan people, objects, nature and rooms with iPhone and Android, repair the model for 3D printing, export GLB, STL, OBJ and PLY. Pay once, no subscription.",
+        "Scan people, objects, nature and rooms with iPhone and Android, repair the model for 3D printing, export GLB, STL, OBJ and PLY. Free to try, no subscription.",
       h1: "A 3D studio in your phone.",
       lead:
         "Forma3D takes what is in front of you and turns it into a model you can spin, measure, repair, print and open in Blender. Scanning and reconstruction happen on the phone.",
       answer:
-        "Forma3D is an app for iPhone, iPad and Android that scans people, objects, nature and rooms in 3D with LiDAR or the camera. It closes holes, checks thickness for 3D printing, builds photorealistic scenes and exports GLB, OBJ, STL and PLY. You pay once, with no subscription.",
+        "Forma3D is an app for iPhone, iPad and Android that scans people, objects, nature and rooms in 3D with LiDAR or the camera. It closes holes, checks thickness for 3D printing, builds photorealistic scenes and exports GLB, OBJ, STL and PLY. It is free to try and the full version is paid once, with no subscription.",
       features: [
         { t: "People with a skeleton", d: "One lap for the body, then head, hands and feet. The model comes out with its joints, ready to animate." },
         { t: "Objects and nature", d: "From twenty centimetres to a tree trunk. While you scan, the app paints red and yellow what needs another pass." },
@@ -99,6 +102,9 @@ export const forma3d: AppInfo = {
         { t: "Photorealistic scenes", d: "Gaussian splatting is computed on the phone: reflections and leaves an ordinary surface cannot render." },
         { t: "Improve the model", d: "Local neural networks refine textures and depth using the phone's dedicated processors when it has them." },
         { t: "Create from text", d: "Optional: a description or a photo becomes a model through external services, only after you confirm." },
+        { t: "Model video", d: "Nine seconds, vertical or square: the model appears as a wireframe, turns to X-ray and takes on colour while it spins." },
+        { t: "Block model", d: "Your scan becomes a .schem file for block-building games, through WorldEdit or Litematica, or a .vox file for MagicaVoxel." },
+        { t: "Optimise", d: "Removes triangles where the surface is flat and measures the shift: in a test of mine from 360,000 to 3,550, moving 0.15% at most. On-device AI protects the details, and you can turn it off." },
       ],
       shots: [
         { file: "stanza", alt: "3D model of a living room in the Forma3D viewer with a blue sofa, a coffee table and a window", cap: "A room in the viewer" },
@@ -150,7 +156,7 @@ export const forma3d: AppInfo = {
         { q: "Do I need LiDAR to make a 3D scan?", a: "On iPhone, live scanning needs a model with LiDAR. On Android the app uses ARCore depth and completes it with a neural network, so LiDAR is not required, but you do need light and surfaces with some texture." },
         { q: "Can I 3D print my scans?", a: "Yes. The app closes holes, checks thickness and footing, and exports STL, the format every slicer opens." },
         { q: "Does it work with Blender?", a: "Yes. It exports GLB with textures and, for people, with the skeleton already inside. OBJ and PLY work too." },
-        { q: "How much does Forma3D cost?", a: "The planned launch price is 9.99 euros, paid once, then 19.99 euros. No subscription, no export limits." },
+        { q: "How much does Forma3D cost?", a: "It is free to download: unlimited scans, GLB export and videos are included, with no ads. The full version adds 3D printing, OBJ, PLY, STL, Blender, blocks, optimisation and AI enhancement: three free tries, then 9.99 euros at launch, paid once, and 19.99 euros later. No subscription." },
         { q: "Are my scans uploaded?", a: "No. Everything stays on the phone. The exception is creating from text or a photo, which is off by default and asks for confirmation every time." },
         { q: "How is it different from GhostLidar?", a: "Forma3D makes models to look at, print and edit. GhostLidar watches your home and draws a measured floor plan. Scans move from one to the other." },
       ],
