@@ -1,0 +1,71 @@
+---
+title: "Measuring a room with the iPhone LiDAR"
+excerpt: "Area, volume and height of a room with a phone: how accurate the LiDAR is, the mistakes to avoid, and a real bug that taught me a lot about measuring."
+date: "2026-12-27"
+tag: "LiDAR"
+image: "/blog/ghostlidar/misure.jpg"
+imageAlt: "Floor plan in GhostLidar with the sides of the living room, height, square metres, cubic metres and perimeter"
+about:
+  name: "GhostLidar"
+  path: "/en/ghostlidar"
+faq:
+  - q: "How accurate is the iPhone LiDAR?"
+    a: "An independent 2021 study of the iPhone 12 Pro reports about 1 centimetre of accuracy on objects with sides longer than 10 centimetres. Over a whole room errors add up: a few centimetres per side is a realistic expectation."
+  - q: "How do you calculate the volume of a room?"
+    a: "Multiply the floor area by the ceiling height. A room of 5 by 4 metres with a 2.70 metre ceiling has 20 square metres and 54 cubic metres. With a sloping ceiling you need the average height."
+  - q: "Can I use these measurements for official documents or quotes?"
+    a: "For a rough idea yes, for official documents no. For anything that has to be cut or bought to size, always check again with a tape measure."
+sources:
+  - name: "Luetzenburg et al., Evaluation of the Apple iPhone 12 Pro LiDAR, Scientific Reports 11, 2021"
+    url: "https://doi.org/10.1038/s41598-021-01763-9"
+  - name: "Curless & Levoy, A volumetric method for building complex models from range images, 1996"
+    url: "https://doi.org/10.1145/237170.237269"
+---
+
+**In short:** an iPhone with LiDAR measures a room in a couple of minutes, with an error of a few centimetres per side. That is enough to buy paint, choose an air conditioner or plan furniture. It is not enough for a survey. The difference between a good measurement and a bad one is almost entirely in how you move.
+
+## What LiDAR really measures
+
+The sensor emits infrared light and times its return. The app receives a depth map of 256 × 192 samples. That is little compared with a 12-megapixel photo, but every sample is a real distance, in metres.
+
+<AppFigure id="sampling" locale="en" caption="Curve computed for a 69-degree horizontal field of view. At 3 metres two neighbouring LiDAR samples are about 16 millimetres apart, two photo pixels about 1. This is the spacing, not the measurement error." />
+
+On accuracy there is a serious study, published in 2021 in *Scientific Reports*: with an iPhone 12 Pro, on objects with sides longer than 10 centimetres, the error is about one centimetre. A room is a harder case, because you walk, and every small position error is carried into the next one.
+
+## From samples to square metres
+
+A single map is noisy. As you move you collect hundreds of them, and they merge into one surface with a method from 1996 that is still in use today: space is divided into small cubes, and each cube keeps the average of the distances seen.
+
+Then you need to know which surfaces are walls. On iPhone that is the job of Apple's RoomPlan, which recognises walls, doors and windows even behind a sofa. From there it is geometry:
+
+- **area**, from the floor polygon;
+- **perimeter**, adding up the sides;
+- **volume**, area times height;
+- **wall surface**, perimeter times height, doors and windows included.
+
+A room of 5 × 4 metres with a 2.70 metre ceiling gives 20 m², 54 m³, 18 metres of perimeter and 48.6 m² of walls. That is the number a paint shop will ask you for.
+
+## The bug that taught me something
+
+While I was preparing this feature, scanning stopped working. The image stuttered and at the end: *no walls recognised*. The light was good and the room was the same.
+
+The phone's log told another story: *too many bad tracking reports*. I had added a neural network that recognises radiators. It could not be compiled for the iPhone's neural chip, it kept trying, and meanwhile it was taking resources away from ARKit, which is what tells the phone where it is. With its bearings lost, RoomPlan gave up.
+
+The fix was an order of precedence: walls first, everything else later. The network now runs on the main processor, at low priority, and starts only after the first wall has been found. The lesson goes beyond this app: **on a phone, features do not add up for free, they compete for the same chip**.
+
+## Putting the walls back in place
+
+That work led to an idea. RoomPlan says where the walls are, the LiDAR surface says more finely how far away they stand. When the scan is over I slide every wall, by a few centimetres at most, onto the average plane of the points that describe it, leaving out pictures, curtains and furniture.
+
+<AppFigure id="walls" locale="en" caption="Mean error on side lengths in 60 simulated rooms, with 5 mm of noise, a 5 mm offset per wall and a piece of furniture covering a third of every wall. It is a simulation: I still have to compare it with a tape measure in real rooms." />
+
+## Six rules for a good measurement
+
+1. Turn the lights on: tracking uses the camera, not the LiDAR.
+2. Walk slowly, 1.5 to 3 metres from the walls.
+3. Always keep the corner between floor and wall in view.
+4. Close the loop: go back to where you started.
+5. Watch out for mirrors and glass, light goes through or bounces off.
+6. Check one side with a tape measure. If it matches, the others probably do too.
+
+The measured floor plan is inside [GhostLidar](/en/ghostlidar). If you want the complete 3D model to spin or print, you need [Forma3D](/en/forma3d).

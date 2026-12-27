@@ -1,6 +1,6 @@
 ---
 title: "Notes from FitMesh's first year in production"
-excerpt: "What held up, what I rewrote, what I'd change. A retrospective of an indie app with real users."
+excerpt: "What held up, what I rewrote and what I would change after a year of FitMesh in production. A retrospective of an indie app with real users."
 date: "2026-01-18"
 tag: "Retrospective"
 ---
@@ -29,7 +29,7 @@ Wear OS ships major updates annually. Each time I have to reopen the codebase, c
 
 The **Play Store review cycle** for each release introduces latency I always underestimate at launch: an urgent fix doesn't reach production in ten minutes. Planning ahead becomes mandatory.
 
-**User feedback without a support team** is its own job. I read every review, every email report. Most of it is genuinely useful. Some of it requires long investigation — reproducing a bug on a device configuration I don't own is the kind of rabbit hole that eats an afternoon.
+**User feedback without a support team** is its own job. I read every review, every email report. Most of it is genuinely useful. Some of it requires long investigation: reproducing a bug on a device configuration I don't own is the kind of rabbit hole that eats an afternoon.
 
 Then there are **dependencies**. Every Gradle, Kotlin, or Wear OS plugin update can break CI in non-obvious ways. Keeping the pipeline green means small, regular maintenance sessions even when you're not adding anything new.
 
@@ -45,5 +45,7 @@ None of this is insurmountable. It's simply the real work that never shows up in
 ## Numbers, for context
 
 No secret data, no vanity metrics. FitMesh has real users but small numbers. That's not the point. The point is that it's an experiment that works, it's live, it's maintained, and it teaches me something new every week.
+
+On the watch side I wrote separately about [why FitMesh does not go through Samsung Health](/en/blog/galaxy-watch-android-senza-samsung-health), and about how the site became multilingual [without paying for APIs](/en/blog/translating-1200-pages-ollama).
 
 > One indie app in production is worth ten indie apps in the drawer.

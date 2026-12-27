@@ -1,0 +1,8 @@
+import { AppLegalPage, appLegalMetadata } from "@/components/apps/legal-page";
+
+export const revalidate = 86400; // 24h
+export const metadata = appLegalMetadata("ghostlidar", "privacy", "it");
+
+export default function Page() {
+  return <AppLegalPage id="ghostlidar" kind="privacy" locale="it" />;
+}

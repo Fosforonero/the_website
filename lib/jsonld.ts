@@ -6,6 +6,8 @@ import { site } from "./site";
 import { projects } from "./projects";
 import type { BlogPostMeta } from "./blog";
 import type { InstaPost } from "./instagram";
+import { euro, isLive, type AppInfo, type Faq, type LegalKind } from "./apps";
+import type { Locale } from "./site";
 
 /** WebSite — declares the brand/site entity to Google. Without an internal
  *  search endpoint we skip SearchAction (Google ignores it without a real
@@ -175,5 +177,91 @@ export function blogPostingLd(post: BlogPostMeta) {
       name: site.name,
       logo: { "@type": "ImageObject", url: `${site.url}/icon.svg` },
     },
+    ...(post.about ? { about: { "@type": "SoftwareApplication", name: post.about.name, url: `${site.url}${post.about.path}` } } : null),
+    ...(post.sources?.length ? { citation: post.sources.map((s) => ({ "@type": "CreativeWork", name: s.name, url: s.url })) } : null),
   };
+}
+
+/** FAQPage. Every question and answer must also be visible on the page. */
+export function faqLd(faq: ReadonlyArray<Faq>, locale: Locale, url: string) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "@id": `${url}#faq`,
+    inLanguage: locale,
+    mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+  };
+}
+
+/** App landing page: SoftwareApplication + WebPage + FAQPage + BreadcrumbList.
+ *  `offers` and download links appear only once a store URL exists: declaring a
+ *  price for something nobody can buy yet would be false structured data. No
+ *  aggregateRating until there are real reviews. */
+export function appLd(a: AppInfo, locale: Locale, url: string) {
+  const c = a.copy[locale];
+  const author = { "@type": "Person", name: site.author.name, url: site.url };
+  const stores = [a.stores.apple, a.stores.google].filter((s): s is string => Boolean(s));
+  return [
+    {
+      "@context": "https://schema.org",
+      "@type": ["SoftwareApplication", "MobileApplication"],
+      "@id": `${site.url}/${a.id}#app`,
+      name: a.name,
+      url,
+      description: c.answer,
+      applicationCategory: a.category,
+      operatingSystem: "iOS 16+, iPadOS 16+, Android 10+",
+      inLanguage: ["it", "en"],
+      image: `${site.url}/apps/${a.id}/icon.webp`,
+      screenshot: c.shots.map((s) => ({ "@type": "ImageObject", contentUrl: `${site.url}/apps/${a.id}/${locale}-${s.file}.webp`, caption: s.cap })),
+      featureList: c.features.map((f) => f.t),
+      author,
+      publisher: { "@type": "Organization", name: site.name, url: site.url },
+      ...(isLive(a)
+        ? { installUrl: stores, offers: stores.map((s) => ({ "@type": "Offer", price: a.price.launch.toFixed(2), priceCurrency: "EUR", availability: "https://schema.org/InStock", url: s, description: euro(a.price.launch, locale) })) }
+        : null),
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "@id": url,
+      url,
+      name: c.title,
+      description: c.description,
+      inLanguage: locale,
+      dateModified: a.updated,
+      isPartOf: { "@type": "WebSite", url: site.url, name: site.name },
+      about: { "@id": `${site.url}/${a.id}#app` },
+      primaryImageOfPage: `${site.url}/apps/${a.id}/og-${locale}.jpg`,
+      speakable: { "@type": "SpeakableSpecification", cssSelector: ["h1", "#answer"] },
+      citation: c.studies.map((s) => ({ "@type": "CreativeWork", name: s.ref, url: s.url })),
+    },
+    faqLd(c.faq, locale, url),
+    breadcrumbLd([
+      { name: "Home", url: locale === "it" ? site.url : `${site.url}/en` },
+      { name: a.name, url },
+    ]),
+  ];
+}
+
+export function appLegalLd(a: AppInfo, locale: Locale, kind: LegalKind, url: string, home: string, title: string, description: string, updated: string) {
+  return [
+    {
+      "@context": "https://schema.org",
+      "@type": kind === "support" ? "ContactPage" : "WebPage",
+      "@id": url,
+      url,
+      name: title,
+      description,
+      inLanguage: locale,
+      dateModified: updated,
+      isPartOf: { "@type": "WebSite", url: site.url, name: site.name },
+      about: { "@id": `${site.url}/${a.id}#app` },
+    },
+    breadcrumbLd([
+      { name: "Home", url: locale === "it" ? site.url : `${site.url}/en` },
+      { name: a.name, url: home },
+      { name: title, url },
+    ]),
+  ];
 }

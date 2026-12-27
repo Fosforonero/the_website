@@ -1,0 +1,67 @@
+---
+title: "Night vision on a phone: stacking frames"
+excerpt: "How a phone sees in near darkness without infrared: stack frames, realign a shaky hand and know when to stop. With the numbers I measured along the way."
+date: "2026-12-27"
+tag: "Imaging"
+image: "/blog/ghostlidar/visore.jpg"
+imageAlt: "GhostLidar night visor: a nearly dark living room made visible, with a cat outlined in orange"
+about:
+  name: "GhostLidar"
+  path: "/en/ghostlidar"
+faq:
+  - q: "Can a phone see in total darkness?"
+    a: "Not with the camera alone: with no light there is no signal to add up. With LiDAR yes, because it emits the infrared light it measures, but it returns shape and not colour."
+  - q: "How many frames does clean night vision need?"
+    a: "The first ones matter most. With 16 frames random noise drops to a quarter. Past 40 or 50 the gain slows down because the sensor's fixed noise is what is left."
+  - q: "Why does anything that moves become blurry?"
+    a: "Because stacking assumes a still scene. Where the app detects movement it drops its memory and starts again from the current frame: more noise, but no trails."
+sources:
+  - name: "Hasinoff et al., Burst photography, ACM TOG 35(6), 2016"
+    url: "https://doi.org/10.1145/2980179.2980254"
+  - name: "Liba et al., Handheld Mobile Photography in Very Low Light, 2019"
+    url: "https://arxiv.org/abs/1910.11336"
+---
+
+**In short:** in the dark a phone is not blind, it is noisy. If you add up many aligned frames of the same scene, part of the noise cancels out and the room comes back. Adding is the easy part. The hard parts are alignment, movement and knowing when to stop.
+
+## Why stacking works
+
+In the dark every pixel receives a tiny amount of light plus a random error. The light from the room is always the same, the error is different every time. When you add *n* frames the signal grows by *n*, the noise only by √*n*. The ratio therefore improves by √*n*: four frames make the image twice as clean, sixteen make it four times as clean.
+
+This is the principle behind night mode on modern phones. Two papers from Google describe it well: the 2016 one on burst photography, and the 2019 one that manages handheld shots at about 0.3 lux, roughly a candle two metres away.
+
+<AppFigure id="stacking" locale="en" caption="Computed curve: 1/√((1−f)/n + f). The dashed line is the theory with no fixed noise, the green one includes 1.2% that the sensor repeats identically in every shot." />
+
+## Where it stops
+
+The green curve tells the part that is mentioned less often. A small fraction of the noise is not random: rows, columns and pixels that are slightly different, the same way in every frame. Adding does not cancel that. Past fifty frames or so you wait a lot to gain a little.
+
+The answer is to measure it. In [GhostLidar](/en/ghostlidar) you cover the lens for a few seconds: the app learns the fingerprint of the sensor and subtracts it.
+
+## The shaky hand
+
+The theory holds for a still scene. With the phone in your hand every frame is slightly shifted and rotated, and adding them as they are gives a smear. Before each addition the app estimates shift and rotation on reduced copies of the image, from the smallest to the largest, and puts the frame back in place.
+
+<AppFigure id="night" locale="en" caption="Structural similarity (SSIM) to the noise-free scene, on simulated scenes with sensor noise and hand shake. My own measurements, not those of an independent laboratory." />
+
+That is why the handheld gain is much larger than the gain at rest: you start from a worse image, and alignment makes the difference.
+
+## What if something moves?
+
+A cat crossing the room cannot be added to the sofa it is covering. The app splits the image into blocks, compares each one with its memory and, where the difference exceeds the expected noise, starts again. The cat stays grainier than the rest, but sharp and with no trail.
+
+The same map of moving blocks is useful for something else: grouped and followed over time, it becomes the outline you see around the target.
+
+## What it does not promise
+
+Three limits, stated plainly:
+
+- **Total darkness.** Zero light times a thousand frames is zero. You need at least the LED of an appliance, or a LiDAR.
+- **Colour.** With very little light, colour is the first thing to go. A black-and-white or green image is not a stage effect, it is the reliable part of the signal.
+- **Invented detail.** A neural network can make an image prettier by adding what it expects to see. That is fine for a photo, not for finding out what was in the living room at three. Here the network removes noise, it does not draw.
+
+## In practice
+
+Rest the phone on something, even just against a mug: at rest exposures get longer and the image improves at once. Then clean the lens. A fingerprint on the glass costs you more than thirty lost frames.
+
+The next question is what to do when there is no light at all: [a phone can listen to echoes](/en/blog/phone-ultrasound-sonar).

@@ -1,0 +1,61 @@
+---
+title: "Un sonar nel telefono: cosa sente e cosa sbaglia"
+excerpt: "Altoparlante e microfoni bastano per misurare un movimento a 2 metri. Come funziona un sonar a ultrasuoni sul telefono, quanto è preciso e cosa ho tolto."
+date: "2026-12-27"
+tag: "Audio"
+image: "/blog/ghostlidar/sonar.jpg"
+imageAlt: "Schermata del sonar di GhostLidar con un arco luminoso che indica un movimento a 2,4 metri dal telefono"
+about:
+  name: "GhostLidar"
+  path: "/ghostlidar"
+faq:
+  - q: "Come fa un telefono a funzionare da sonar?"
+    a: "L'altoparlante emette brevi cinguettii quasi inudibili e i microfoni registrano gli echi. Il ritardo dell'eco dà la distanza: 1 metro di distanza corrisponde a circa 5,8 millisecondi tra andata e ritorno."
+  - q: "Gli ultrasuoni del telefono fanno male agli animali?"
+    a: "Cani e gatti sentono frequenze ben oltre i 20 kHz, quindi per loro quei cinguettii sono suoni udibili e possono essere fastidiosi. Non va lasciato acceso vicino a loro."
+  - q: "Il sonar del telefono può misurare il respiro?"
+    a: "In ricerca sì: uno studio del 2015 ha seguito il torace di 37 pazienti con un telefono. Nella mia app è una curiosità sperimentale, non uno strumento medico."
+sources:
+  - name: "Nandakumar et al., Contactless Sleep Apnea Detection on Smartphones, MobiSys 2015"
+    url: "https://doi.org/10.1145/2742647.2742674"
+---
+
+**In breve:** un telefono ha già tutto ciò che serve per un piccolo sonar: un altoparlante che arriva sopra i 17 kHz, due o più microfoni e un processore veloce. Misura bene se qualcosa si muove e a che distanza. Da che parte arriva, molto meno.
+
+## Il principio: contare i millisecondi
+
+Il suono percorre circa 343 metri al secondo. Se emetto un impulso e l'eco torna dopo 11,7 millisecondi, l'ostacolo è a 2 metri: il suono ha fatto il viaggio due volte.
+
+Un impulso secco però sarebbe debole e si sentirebbe. Al suo posto si usa un **cinguettio**, un suono che sale di frequenza in modo noto. [GhostLidar](/ghostlidar) va da 17,5 a 21,5 kHz e lo ripete 23 volte al secondo. Confrontando ciò che torna con ciò che è partito, l'energia sparsa nel tempo si concentra di nuovo in un picco stretto.
+
+## Perché la banda conta più del volume
+
+Quanto possono essere vicini due echi prima di confondersi dipende solo da quante frequenze usi: la risoluzione è *c/2B*, velocità del suono diviso due volte la banda.
+
+<AppFigure id="sonar" locale="it" caption="Curva calcolata con c = 343 m/s. Con 4 kHz di banda due ostacoli si distinguono se distano almeno 4,3 centimetri." />
+
+Allargare la banda verso il basso migliorerebbe la risoluzione, ma il cinguettio diventerebbe udibile. Verso l'alto, gli altoparlanti dei telefoni crollano. Quei 4 kHz sono il compromesso.
+
+## Vedere solo ciò che si muove
+
+Una stanza è piena di echi: pareti, mobili, il telefono stesso. Sono enormi rispetto a quello di una persona. Ma sono anche sempre uguali, quindi si sottrae la stanza ferma e resta ciò che cambia. Il prezzo è chiaro: chi sta perfettamente immobile sparisce.
+
+C'è un secondo segnale, più fine. Anche quando la distanza cambia meno di un campione, la **fase** dell'eco ruota. A queste frequenze la lunghezza d'onda è inferiore ai due centimetri, quindi si vedono spostamenti di pochi millimetri. È così che nel 2015 un gruppo dell'Università di Washington ha seguito il respiro di 37 pazienti con un telefono appoggiato all'angolo del letto.
+
+Il loro era uno studio clinico con un confronto in ospedale. Il mio è un grafico curioso, e nell'app c'è scritto.
+
+## Cosa non ha funzionato
+
+La parte più istruttiva sono le cose che ho provato e tolto.
+
+**Due bersagli insieme.** Sulla carta si può. Nelle mie simulazioni il secondo bersaglio era giusto solo nel 37% dei casi. Una funzione che sbaglia due volte su tre non è una funzione, e l'ho eliminata.
+
+**La direzione precisa.** Con i microfoni ai due estremi del telefono la differenza di arrivo dice da che lato viene l'eco. In simulazione l'errore medio è di 15-20 gradi. Per questo lo schermo mostra un arco sfumato e non un puntino: un puntino mentirebbe.
+
+**La forma della stanza.** Da un solo altoparlante e pochi microfoni non si ricostruisce. Per quello servono LiDAR o fotocamera, e ne parlo in [come misurare una stanza con l'iPhone](/blog/misurare-stanza-lidar-iphone).
+
+## Prima di accenderlo
+
+Cani e gatti sentono molto più in alto di noi: per loro è un fischio ripetuto. Anche bambini e ragazzi possono percepirlo. Usalo per pochi minuti, non tutta la notte, e non con animali in stanza.
+
+Tolti questi limiti resta una cosa che trovo bellissima: un oggetto che hai in tasca, senza accessori, al buio e in silenzio, sente che qualcuno si sta avvicinando.

@@ -1,10 +1,11 @@
 ---
-title: "Lo stack che uso nel 2026: Flutter, Next.js, Supabase"
-excerpt: "Perché ho scelto questi tre, dove faticano, e cosa li tiene insieme, il mio stack indie a inizio 2026."
+title: "Lo stack che uso: Flutter, Next.js e Supabase"
+excerpt: "Perché ho scelto Flutter, Next.js e Supabase, dove faticano e cosa li tiene insieme. Con un aggiornamento di fine 2026: due app native."
 date: "2025-12-02"
+updated: "2026-12-27"
 tag: "Stack"
 image: "/blog/buco-nero/buco-nero-webgl-nextjs.jpg"
-imageAlt: "Simulatore buco nero Schwarzschild in WebGL — realizzato con Next.js App Router, un esempio dello stack in produzione"
+imageAlt: "Simulatore buco nero Schwarzschild in WebGL, realizzato con Next.js App Router, un esempio dello stack in produzione"
 ---
 
 Ogni qualche anno ridisegno mentalmente lo stack, non per gusto, ma per stare ancorato. Quello che segue è dove sono adesso, all'inizio del 2026.
@@ -31,7 +32,7 @@ Un singolo file di tipi condivisi, generato da Supabase, importato sia nel clien
 
 Tre progetti in produzione, tre contesti diversi.
 
-**Fosforonero.com** gira su Next.js App Router. Il simulatore del buco nero è WebGL puro dentro un Server Component: la parte pesante resta sul client, il resto — SEO, routing, i18n — lo gestisce il framework senza attriti. Nessun API layer aggiuntivo: le Server Actions bastano per i form.
+**Fosforonero.com** gira su Next.js App Router. Il simulatore del buco nero è WebGL puro dentro un Server Component: la parte pesante resta sul client, il resto (SEO, routing, i18n) lo gestisce il framework senza attriti. Nessun API layer aggiuntivo: le Server Actions bastano per i form.
 
 **FitMesh mobile** è Flutter. Una codebase che copre Android phone e Wear OS: stessa logica di business, UI adattata per schermo piccolo. Il layer dati parla direttamente con Supabase via REST; nessun SDK proprietario in mezzo, solo `http` e i tipi generati.
 
@@ -41,4 +42,10 @@ La coerenza tra i tre progetti è il vero vantaggio. Un bug nel contratto dei ti
 
 > Lo stack giusto non è quello migliore in assoluto. È quello che riesci a mantenere da solo per dieci anni.
 
-Tornerò su questo articolo tra un anno. Vediamo cosa cambierà.
+## Aggiornamento, dicembre 2026
+
+Avevo promesso di tornarci dopo un anno. La base regge: FitMesh è ancora Flutter, il sito è ancora Next.js, il database è ancora Postgres su Supabase, e non ho avuto motivo di cambiarli.
+
+La novità è un'eccezione. [GhostLidar](/ghostlidar) e [Forma3D](/forma3d) le ho scritte native, in Swift per iPhone e in Java per Android. Il motivo non è il gusto: quelle app vivono di sensori. LiDAR, RoomPlan, i controlli manuali della fotocamera e i processori neurali cambiano da un telefono all'altro, e uno strato in mezzo avrebbe nascosto proprio ciò che dovevo vedere. Il prezzo è scrivere due volte la stessa logica, e tenere allineate due versioni a mano.
+
+La regola che ne ricavo: multipiattaforma finché l'app mostra dati, nativo quando l'app *è* l'hardware. Un esempio di cosa succede quando due funzioni si contendono lo stesso chip è in [misurare una stanza con il LiDAR](/blog/misurare-stanza-lidar-iphone).

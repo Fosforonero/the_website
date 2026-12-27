@@ -1,5 +1,6 @@
 import { getAllPosts } from "@/lib/blog";
 import { site } from "@/lib/site";
+import { appPath, apps, euro, isLive } from "@/lib/apps";
 
 export const dynamic = "force-static";
 
@@ -22,6 +23,18 @@ export async function GET() {
     `- Privacy: ${site.url}/privacy`,
     `- Cookies: ${site.url}/cookies`,
     "",
+    "## Apps",
+    "",
+    ...Object.values(apps).flatMap((a) => [
+      `### ${a.name}`,
+      a.copy.en.answer,
+      `- Status: ${isLive(a) ? "on the stores" : "not yet on the stores"}. ${isLive(a) ? "Price" : "Planned launch price"}: ${euro(a.price.launch, "en")}, paid once.`,
+      `- Page IT: ${site.url}${appPath(a.id, "it")}`,
+      `- Page EN: ${site.url}${appPath(a.id, "en")}`,
+      `- Privacy EN: ${site.url}${appPath(a.id, "en", "privacy")}`,
+      ...a.copy.en.faq.map((f) => `- Q: ${f.q} A: ${f.a}`),
+      "",
+    ]),
     "## Lab",
     "",
     "### Black Hole — real-time general-relativistic ray tracer (Kerr/Schwarzschild geodesics, WebGL/WebGPU)",

@@ -27,6 +27,50 @@ export type Project = {
 
 const allProjects: Project[] = [
   {
+    id: "ghostlidar",
+    name: "GhostLidar",
+    url: "/ghostlidar",
+    handle: "app · casa",
+    status: "BETA",
+    year: 2026,
+    stack: ["Swift", "Java", "ARKit", "ARCore", "Raspberry Pi"],
+    brand: "#38bdf8",
+    copy: {
+      it: {
+        tagline: "Il telefono di riserva che sorveglia casa e spiega cosa si è mosso.",
+        description:
+          "App per iPhone, iPad e Android: guardia notturna con cause probabili, visore che somma i fotogrammi per vedere quasi al buio, pianta della casa con metri quadri e volume, avvisi tra più telefoni sul Wi-Fi e sonar sperimentale. L'analisi avviene sul telefono.",
+      },
+      en: {
+        tagline: "The spare phone that watches your home and explains what moved.",
+        description:
+          "App for iPhone, iPad and Android: a night guard with likely causes, a visor that stacks frames to see in near darkness, a floor plan with area and volume, alerts between phones over Wi-Fi and an experimental sonar. Analysis runs on the phone.",
+      },
+    },
+  },
+  {
+    id: "forma3d",
+    name: "Forma3D",
+    url: "/forma3d",
+    handle: "app · 3D",
+    status: "BETA",
+    year: 2026,
+    stack: ["Swift", "Java", "LiDAR", "Three.js", "Gaussian splatting"],
+    brand: "#2dd4bf",
+    copy: {
+      it: {
+        tagline: "Uno studio 3D nel telefono: scansiona, ripara, stampa.",
+        description:
+          "Scanner 3D per iPhone, iPad e Android: persone con scheletro, oggetti, natura e stanze. Chiude i buchi, controlla lo spessore per la stampa 3D, crea scene fotorealistiche ed esporta in GLB, OBJ, STL e PLY. Pagamento unico, nessun account.",
+      },
+      en: {
+        tagline: "A 3D studio in your phone: scan, repair, print.",
+        description:
+          "3D scanner for iPhone, iPad and Android: people with a skeleton, objects, nature and rooms. Closes holes, checks thickness for 3D printing, builds photorealistic scenes and exports GLB, OBJ, STL and PLY. Pay once, no account.",
+      },
+    },
+  },
+  {
     id: "fitmesh",
     name: "FitMesh Sync",
     url: "https://www.fitmesh.fit",

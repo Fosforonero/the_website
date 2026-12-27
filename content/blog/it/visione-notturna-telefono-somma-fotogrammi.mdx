@@ -1,0 +1,67 @@
+---
+title: "Visione notturna sul telefono: sommare fotogrammi"
+excerpt: "Come un telefono vede quasi al buio senza infrarossi: sommare fotogrammi, riallineare la mano che trema e sapere quando fermarsi. Con i numeri misurati."
+date: "2026-12-27"
+tag: "Imaging"
+image: "/blog/ghostlidar/visore.jpg"
+imageAlt: "Visore notturno di GhostLidar: salotto quasi al buio reso visibile e un gatto evidenziato da un contorno arancione"
+about:
+  name: "GhostLidar"
+  path: "/ghostlidar"
+faq:
+  - q: "Un telefono può vedere al buio totale?"
+    a: "Con la sola fotocamera no: senza luce non arriva alcun segnale da sommare. Con il LiDAR sì, perché emette da solo la luce infrarossa che misura, ma restituisce la forma e non i colori."
+  - q: "Quanti fotogrammi servono per una visione notturna pulita?"
+    a: "I primi contano di più. Con 16 fotogrammi il rumore casuale si riduce a un quarto. Oltre 40-50 il guadagno rallenta perché resta il rumore fisso del sensore."
+  - q: "Perché ciò che si muove diventa sfocato?"
+    a: "Perché la somma presuppone una scena ferma. Dove l'app rileva movimento scarta la memoria e riparte dal fotogramma attuale: più rumore, ma niente scie."
+sources:
+  - name: "Hasinoff et al., Burst photography, ACM TOG 35(6), 2016"
+    url: "https://doi.org/10.1145/2980179.2980254"
+  - name: "Liba et al., Handheld Mobile Photography in Very Low Light, 2019"
+    url: "https://arxiv.org/abs/1910.11336"
+---
+
+**In breve:** al buio un telefono non è cieco, è rumoroso. Se sommi molti fotogrammi allineati della stessa scena, il rumore si annulla in parte e la stanza riemerge. Il difficile non è la somma: è l'allineamento, il movimento e sapere quando smettere.
+
+## Perché la somma funziona
+
+Ogni pixel riceve una quantità di luce che al buio è minuscola, più un errore casuale. La luce della stanza è sempre la stessa, l'errore ogni volta diverso. Sommando *n* fotogrammi il segnale cresce di *n*, il rumore solo di √*n*. Il rapporto migliora quindi di √*n*: quattro fotogrammi raddoppiano la pulizia, sedici la quadruplicano.
+
+È il principio della modalità notturna dei telefoni moderni. Due lavori di Google lo descrivono bene: quello del 2016 sulla fotografia a raffica e quello del 2019, che arriva a scattare a mano libera intorno a 0,3 lux, più o meno una candela a due metri di distanza.
+
+<AppFigure id="stacking" locale="it" caption="Curva calcolata: 1/√((1−f)/n + f). La linea tratteggiata è la teoria senza rumore fisso, quella verde include un 1,2% che il sensore ripete identico a ogni scatto." />
+
+## Dove si ferma
+
+La curva verde racconta la parte meno citata. Una piccola frazione del rumore non è casuale: sono righe, colonne e pixel leggermente diversi, uguali in ogni fotogramma. Quella non si cancella sommando. Oltre una cinquantina di fotogrammi si aspetta tanto per guadagnare poco.
+
+La soluzione è misurarla. In [GhostLidar](/ghostlidar) si copre la lente per qualche secondo: l'app impara l'impronta del sensore e la sottrae.
+
+## La mano che trema
+
+La teoria vale per una scena ferma. Con il telefono in mano ogni fotogramma è spostato e ruotato di poco, e sommarli così produce una macchia. Prima di ogni somma l'app stima spostamento e rotazione su copie ridotte dell'immagine, dalla più piccola alla più grande, e riporta il fotogramma al suo posto.
+
+<AppFigure id="night" locale="it" caption="Somiglianza strutturale (SSIM) con la scena senza rumore, su scene simulate con rumore di sensore e tremolio della mano. Misure mie, non di un laboratorio indipendente." />
+
+Il guadagno a mano libera è molto più grande di quello da fermo proprio per questo: si parte da un'immagine peggiore e l'allineamento fa la differenza.
+
+## E se qualcosa si muove?
+
+Un gatto che attraversa la stanza non può essere sommato con il divano che copre. L'app divide l'immagine in blocchi, confronta ciascuno con la memoria e, dove la differenza supera il rumore atteso, ricomincia da capo. Il gatto resta più granuloso del resto, ma nitido e senza scia.
+
+La stessa mappa dei blocchi mossi serve anche a un'altra cosa: raggruppata e seguita nel tempo, diventa il contorno che vedi attorno al bersaglio.
+
+## Cosa non promette
+
+Tre limiti, detti chiaramente:
+
+- **Buio totale.** Zero luce per mille fotogrammi fa zero. Serve almeno il LED di un elettrodomestico, oppure un LiDAR.
+- **Colore.** Con pochissima luce il colore è il primo a perdersi. Un'immagine in bianco e nero o verde non è un effetto scenico, è la parte affidabile del segnale.
+- **Dettagli inventati.** Una rete neurale può rendere l'immagine più bella aggiungendo ciò che si aspetta. Per una foto va bene, per capire cosa c'era in salotto alle tre no. Qui la rete toglie rumore, non disegna.
+
+## In pratica
+
+Appoggia il telefono, anche solo contro una tazza: da fermo i tempi di posa si allungano e la pulizia migliora subito. Poi pulisci la lente. Un'impronta sul vetro vale più di trenta fotogrammi persi.
+
+Da qui il passo successivo è chiedersi cosa fare quando la luce manca del tutto: [un telefono può ascoltare gli echi](/blog/sonar-telefono-ultrasuoni).

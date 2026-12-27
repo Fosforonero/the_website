@@ -1,0 +1,61 @@
+---
+title: "A sonar in your phone: what it hears and gets wrong"
+excerpt: "Speaker and microphones are enough to measure movement two metres away. How an ultrasound sonar works on a phone, how accurate it is and what I removed."
+date: "2026-12-27"
+tag: "Audio"
+image: "/blog/ghostlidar/sonar.jpg"
+imageAlt: "GhostLidar sonar screen with a glowing arc showing a movement 2.4 metres from the phone"
+about:
+  name: "GhostLidar"
+  path: "/en/ghostlidar"
+faq:
+  - q: "How does a phone work as a sonar?"
+    a: "The speaker plays short, almost inaudible chirps and the microphones record the echoes. The delay of the echo gives the distance: 1 metre away corresponds to about 5.8 milliseconds there and back."
+  - q: "Does phone ultrasound bother animals?"
+    a: "Dogs and cats hear well above 20 kHz, so to them those chirps are audible sounds and can be annoying. It should not be left running near them."
+  - q: "Can a phone sonar measure breathing?"
+    a: "In research, yes: a 2015 study followed the chests of 37 patients with a phone. In my app it is an experimental curiosity, not a medical instrument."
+sources:
+  - name: "Nandakumar et al., Contactless Sleep Apnea Detection on Smartphones, MobiSys 2015"
+    url: "https://doi.org/10.1145/2742647.2742674"
+---
+
+**In short:** a phone already has everything a small sonar needs: a speaker that reaches above 17 kHz, two or more microphones and a fast processor. It is good at telling whether something moves and how far away it is. It is much worse at telling where it comes from.
+
+## The principle: counting milliseconds
+
+Sound travels about 343 metres a second. If I play a pulse and the echo returns after 11.7 milliseconds, the obstacle is 2 metres away: the sound made the trip twice.
+
+A sharp pulse, though, would be weak, and you would hear it. Instead you use a **chirp**, a sound that rises in frequency in a known way. [GhostLidar](/en/ghostlidar) goes from 17.5 to 21.5 kHz and repeats it 23 times a second. By comparing what comes back with what went out, energy spread over time is squeezed back into a narrow peak.
+
+## Why bandwidth matters more than volume
+
+How close two echoes can be before they merge depends only on how many frequencies you use: the resolution is *c/2B*, the speed of sound divided by twice the bandwidth.
+
+<AppFigure id="sonar" locale="en" caption="Curve computed with c = 343 m/s. With 4 kHz of bandwidth two obstacles can be told apart if they are at least 4.3 centimetres from each other." />
+
+Widening the band downwards would improve resolution, but the chirp would become audible. Upwards, phone speakers fall off a cliff. Those 4 kHz are the compromise.
+
+## Seeing only what moves
+
+A room is full of echoes: walls, furniture, the phone itself. They are huge compared with a person's. But they are also always the same, so you subtract the still room and what changes is left. The price is clear: anyone standing perfectly still disappears.
+
+There is a second, finer signal. Even when the distance changes by less than one sample, the **phase** of the echo rotates. At these frequencies the wavelength is under two centimetres, so shifts of a few millimetres become visible. That is how, in 2015, a team at the University of Washington followed the breathing of 37 patients with a phone on a corner of the bed.
+
+Theirs was a clinical study with a hospital comparison. Mine is a curious graph, and the app says so.
+
+## What did not work
+
+The most instructive part is what I tried and took out.
+
+**Two targets at once.** On paper it can be done. In my simulations the second target was right only 37% of the time. A feature that is wrong two times out of three is not a feature, so I removed it.
+
+**Precise direction.** With microphones at the two ends of the phone, the difference in arrival tells you which side the echo comes from. In simulation the mean error is 15 to 20 degrees. That is why the screen shows a soft arc and not a dot: a dot would be a lie.
+
+**The shape of the room.** You cannot rebuild it from one speaker and a few microphones. That takes LiDAR or a camera, which I cover in [how to measure a room with an iPhone](/en/blog/measure-room-iphone-lidar).
+
+## Before you turn it on
+
+Dogs and cats hear much higher than we do: to them it is a repeated whistle. Children and teenagers may notice it too. Use it for a few minutes, not all night, and not with animals in the room.
+
+With those limits out of the way, one thing remains that I find beautiful: an object you carry in your pocket, with no accessories, in the dark and in silence, can feel that someone is coming closer.

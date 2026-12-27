@@ -1,0 +1,71 @@
+---
+title: "Misurare una stanza con il LiDAR dell'iPhone"
+excerpt: "Metri quadri, volume e altezza di una stanza con il telefono: quanto è preciso il LiDAR, gli errori da evitare e un guasto vero che mi ha insegnato molto."
+date: "2026-12-27"
+tag: "LiDAR"
+image: "/blog/ghostlidar/misure.jpg"
+imageAlt: "Pianta della casa in GhostLidar con i lati del salotto, l'altezza, i metri quadri, i metri cubi e il perimetro"
+about:
+  name: "GhostLidar"
+  path: "/ghostlidar"
+faq:
+  - q: "Quanto è preciso il LiDAR dell'iPhone?"
+    a: "Uno studio indipendente del 2021 sull'iPhone 12 Pro riporta circa 1 centimetro di accuratezza su oggetti con lati oltre 10 centimetri. Su una stanza intera gli errori si sommano: qualche centimetro per lato è un'aspettativa realistica."
+  - q: "Come si calcola il volume di una stanza?"
+    a: "Si moltiplica l'area del pavimento per l'altezza del soffitto. Una stanza di 5 per 4 metri alta 2,70 ha 20 metri quadri e 54 metri cubi. Con il soffitto inclinato serve l'altezza media."
+  - q: "Posso usare queste misure per il catasto o per un preventivo?"
+    a: "Per un'idea di massima sì, per documenti ufficiali no. Per ciò che va tagliato o comprato su misura, ricontrolla sempre con un metro."
+sources:
+  - name: "Luetzenburg et al., Evaluation of the Apple iPhone 12 Pro LiDAR, Scientific Reports 11, 2021"
+    url: "https://doi.org/10.1038/s41598-021-01763-9"
+  - name: "Curless & Levoy, A volumetric method for building complex models from range images, 1996"
+    url: "https://doi.org/10.1145/237170.237269"
+---
+
+**In breve:** un iPhone con LiDAR misura una stanza in un paio di minuti con un errore di pochi centimetri per lato. Basta per comprare vernice, scegliere un condizionatore o disporre i mobili. Non basta per una perizia. La differenza tra una buona misura e una cattiva sta quasi tutta in come ti muovi.
+
+## Cosa misura davvero il LiDAR
+
+Il sensore emette luce infrarossa e cronometra il ritorno. L'app riceve una mappa di profondità da 256 × 192 punti. È poca cosa rispetto a una foto da 12 milioni di pixel, ma ogni punto è una distanza vera, in metri.
+
+<AppFigure id="sampling" locale="it" caption="Curva calcolata con un campo visivo orizzontale di 69 gradi. A 3 metri due punti LiDAR vicini distano circa 16 millimetri, due pixel della foto circa 1. È la spaziatura, non l'errore della misura." />
+
+Sull'accuratezza c'è uno studio serio, pubblicato nel 2021 su *Scientific Reports*: con un iPhone 12 Pro, su oggetti con lati oltre i 10 centimetri, l'errore è di circa un centimetro. Una stanza è un caso più difficile, perché cammini, e ogni piccolo errore di posizione si porta dietro il successivo.
+
+## Dai punti ai metri quadri
+
+Una singola mappa è rumorosa. Muovendoti ne raccogli centinaia, e si fondono in una superficie unica con un metodo del 1996 che si usa ancora oggi: lo spazio è diviso in cubetti e ogni cubetto tiene la media delle distanze viste.
+
+Poi serve capire quali superfici sono pareti. Su iPhone lo fa RoomPlan di Apple, che riconosce muri, porte e finestre anche dietro un divano. Da lì il conto è geometria:
+
+- **area**, dal poligono del pavimento;
+- **perimetro**, sommando i lati;
+- **volume**, area per altezza;
+- **superficie delle pareti**, perimetro per altezza, porte e finestre comprese.
+
+Una stanza di 5 × 4 metri alta 2,70 fa 20 m², 54 m³, 18 metri di perimetro e 48,6 m² di pareti. È il numero che ti chiede chi vende vernice.
+
+## Il guasto che mi ha insegnato qualcosa
+
+Mentre preparavo questa funzione, la scansione ha smesso di funzionare. Immagine a scatti e alla fine: *nessuna parete riconosciuta*. La luce era buona e la stanza era la stessa.
+
+Il registro del telefono raccontava un'altra storia: *too many bad tracking reports*, troppe perdite di tracciamento. Avevo aggiunto una rete neurale che riconosce i termosifoni. Non riusciva a compilarsi per il chip neurale dell'iPhone, ci riprovava, e intanto toglieva risorse ad ARKit, che usa quel telefono per sapere dove si trova. Perso l'orientamento, RoomPlan si arrendeva.
+
+La correzione è stata una precedenza: prima le pareti, poi tutto il resto. La rete ora gira sul processore, a bassa priorità, e parte solo dopo la prima parete trovata. La morale vale oltre questa app: **su un telefono le funzioni non si sommano gratis, si contendono lo stesso chip**.
+
+## Rimettere le pareti al loro posto
+
+Da quel lavoro è nata un'idea. RoomPlan dice dove sono le pareti, la superficie LiDAR dice con più finezza a che distanza stanno. A scansione finita faccio scorrere ogni parete, di pochi centimetri al massimo, sul piano medio dei punti che la descrivono, scartando quadri, tende e mobili.
+
+<AppFigure id="walls" locale="it" caption="Errore medio sulla lunghezza dei lati in 60 stanze simulate, con 5 mm di rumore, 5 mm di scostamento per parete e un mobile che copre un terzo di ogni muro. È una simulazione: su stanze vere devo ancora confrontarlo con il metro." />
+
+## Sei regole per una misura buona
+
+1. Accendi le luci: il tracciamento usa la fotocamera, non il LiDAR.
+2. Cammina piano, a 1,5-3 metri dalle pareti.
+3. Inquadra sempre l'angolo tra pavimento e parete.
+4. Chiudi il giro: torna sul punto di partenza.
+5. Attento a specchi e vetrate, la luce ci passa attraverso o rimbalza.
+6. Controlla un lato con il metro. Se torna, tornano probabilmente anche gli altri.
+
+La pianta con le misure è dentro [GhostLidar](/ghostlidar). Se invece vuoi il modello 3D completo da girare o stampare, serve [Forma3D](/forma3d).

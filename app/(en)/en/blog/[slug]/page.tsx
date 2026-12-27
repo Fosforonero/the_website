@@ -7,11 +7,13 @@ import { Math, Mi } from "@/components/parts/mdx-math";
 import { Nav } from "@/components/parts/nav";
 import { Footer } from "@/components/parts/footer";
 import { Pill } from "@/components/parts/pill";
+import { AppFigure } from "@/components/apps/figures";
+import { PostExtras } from "@/components/parts/post-extras";
 import { PostNav } from "@/components/parts/post-nav";
 import { ShareBar } from "@/components/parts/share-bar";
 import { ViewCount } from "@/components/parts/view-count";
 import { alternateSlug, getAdjacentPosts, getAllSlugs, getPost, getRelatedPosts } from "@/lib/blog";
-import { blogPostingLd, breadcrumbLd } from "@/lib/jsonld";
+import { blogPostingLd, breadcrumbLd, faqLd } from "@/lib/jsonld";
 import { getDictionary } from "@/lib/i18n";
 import { site } from "@/lib/site";
 
@@ -85,6 +87,7 @@ export default async function EnBlogPostPage({ params }: { params: Promise<Param
       { name: "Blog", url: `${site.url}/en/blog` },
       { name: post.title, url: `${site.url}/en/blog/${post.slug}` },
     ]),
+    ...(post.faq?.length ? [faqLd(post.faq, "en", `${site.url}/en/blog/${post.slug}`)] : []),
   ]);
 
   return (
@@ -162,7 +165,8 @@ export default async function EnBlogPostPage({ params }: { params: Promise<Param
             />
           ) : null}
           <div className="prose">
-            <MDXRemote source={post.content} components={{ Math, Mi }} />
+            <MDXRemote source={post.content} components={{ Math, Mi, AppFigure }} />
+            <PostExtras post={post} locale="en" />
           </div>
           <footer
             style={{

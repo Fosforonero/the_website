@@ -3,6 +3,8 @@ title: "SplitVote: si vota senza registrarsi"
 excerpt: "In SplitVote chi vota non deve creare nessun account. Gli account esistono, ma sono utili solo a chi crea i poll e vuole ritrovarli nel tempo."
 date: "2026-05-23"
 tag: "SplitVote"
+image: "/blog/splitvote/splitvote-redis-realtime-nextjs-supabase.webp"
+imageAlt: "Illustrazione di SplitVote con i voti in tempo reale raccolti senza chiedere la registrazione a chi partecipa"
 ---
 
 SplitVote è uno strumento per decidere in gruppo: "dove andiamo a mangiare?", "quale logo scegliamo?", "votiamo questa proposta?". L'uso tipico è una tantum, in una chat di gruppo, con persone che potrebbero anche non riaprire mai più l'app.
@@ -26,12 +28,14 @@ Per uno strumento di voto rapido, il primo punto di abbandono è la registrazion
 
 ## Come funziona senza account, in pratica
 
-Quando un votante apre il link del poll, il sistema genera un **token monouso** che viene incorporato nell'URL e salvato nel `localStorage` del suo dispositivo. Quel token è anonimo — nessun nome, nessuna email, nessun dato identificativo. Serve solo a una cosa: impedire che la stessa persona voti due volte sullo stesso poll.
+Quando un votante apre il link del poll, il sistema genera un **token monouso** che viene incorporato nell'URL e salvato nel `localStorage` del suo dispositivo. Quel token è anonimo: nessun nome, nessuna email, nessun dato identificativo. Serve solo a una cosa: impedire che la stessa persona voti due volte sullo stesso poll.
 
 Non c'è nessun record utente lato server. Il server sa che "qualcuno con questo token ha già votato", non sa chi sia quel qualcuno.
 
-Per il creatore del poll che sceglie di restare anonimo, la logica è simile: riceve un **token di gestione** nell'URL generato alla creazione. Quell'URL è la sua chiave d'accesso per modificare il poll, vedere i risultati, chiuderlo. Se lo perde, non può recuperarlo — ma è una scelta consapevole, non un bug.
+Per il creatore del poll che sceglie di restare anonimo, la logica è simile: riceve un **token di gestione** nell'URL generato alla creazione. Quell'URL è la sua chiave d'accesso per modificare il poll, vedere i risultati, chiuderlo. Se lo perde, non può recuperarlo, ma è una scelta consapevole, non un bug.
 
-È un sistema semplice. Non delega l'identità a terze parti, non richiede sessioni, non accumula dati che non servono. Per il caso d'uso di SplitVote — voti rapidi, contesti informali — è esattamente quanto basta.
+È un sistema semplice. Non delega l'identità a terze parti, non richiede sessioni, non accumula dati che non servono. Per il caso d'uso di SplitVote (voti rapidi, contesti informali) è esattamente quanto basta.
+
+Questo articolo parla della scelta di prodotto. Se vuoi vedere cosa c'è sotto, i contatori in Redis, lo storico in Postgres e i bug che mi hanno fatto perdere più tempo, il dettaglio tecnico è in [come ho costruito SplitVote](/blog/splitvote-architettura-nextjs-redis-supabase).
 
 > Account ovunque per default è una scelta facile, ma raramente è la scelta giusta. Account solo dove portano valore richiede più lavoro, ma riduce l'attrito dove conta.

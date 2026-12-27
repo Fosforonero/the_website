@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { site, locales, defaultLocale, getLocalePath } from "@/lib/site";
 import { getAllSlugs, alternateSlug } from "@/lib/blog";
+import { appPath, apps, type LegalKind } from "@/lib/apps";
 
 export const dynamic = "force-static";
 
@@ -387,5 +388,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
   ];
 
-  return [...staticEntries, ...photographyEntry, ...periodicTableEntries, ...identityEntry, ...manualEntry, ...solarSystemEntries, ...blackHoleEntries, ...postEntries];
+  // App landing pages and their privacy / terms / support pages.
+  const appEntries: MetadataRoute.Sitemap = Object.values(apps).flatMap((a) =>
+    ([undefined, "privacy", "terms", "support"] as (LegalKind | undefined)[]).flatMap((kind) =>
+      locales.map((locale) => ({
+        url: `${site.url}${appPath(a.id, locale, kind)}`,
+        lastModified: new Date(a.updated),
+        changeFrequency: kind ? ("yearly" as const) : ("weekly" as const),
+        priority: kind ? 0.3 : 0.9,
+        alternates: { languages: Object.fromEntries(locales.map((l) => [l, `${site.url}${appPath(a.id, l, kind)}`])) },
+      })),
+    ),
+  );
+
+  return [...staticEntries, ...appEntries, ...photographyEntry, ...periodicTableEntries, ...identityEntry, ...manualEntry, ...solarSystemEntries, ...blackHoleEntries, ...postEntries];
 }

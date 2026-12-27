@@ -2,9 +2,10 @@
 title: "The stack I use in 2026: Flutter, Next.js, Supabase"
 excerpt: "Why I picked these three, where they struggle, and what holds them together, my indie stack at the start of 2026."
 date: "2025-12-02"
+updated: "2026-12-27"
 tag: "Stack"
 image: "/blog/buco-nero/buco-nero-webgl-nextjs.jpg"
-imageAlt: "Schwarzschild black hole WebGL simulator — built with Next.js App Router, a live example of the stack in production"
+imageAlt: "Schwarzschild black hole WebGL simulator, built with Next.js App Router, a live example of the stack in production"
 ---
 
 Every few years I redraw my mental stack, not for fun, but to stay grounded. What follows is where I am right now, at the start of 2026.
@@ -31,9 +32,9 @@ A single shared types file, generated from Supabase, imported in both the web cl
 
 Three projects in production, three different contexts.
 
-**Fosforonero.com** runs on Next.js App Router. The black hole simulator is raw WebGL inside a Server Component: the heavy computation stays on the client, everything else — SEO, routing, i18n — is handled by the framework with no friction. No extra API layer: Server Actions cover the forms.
+**Fosforonero.com** runs on Next.js App Router. The black hole simulator is raw WebGL inside a Server Component: the heavy computation stays on the client, everything else (SEO, routing, i18n) is handled by the framework with no friction. No extra API layer: Server Actions cover the forms.
 
-**FitMesh mobile** is Flutter. One codebase targeting Android phone and Wear OS: same business logic, UI adapted for the small screen. The data layer talks directly to Supabase over REST — no proprietary SDK in the middle, just `http` and the generated types.
+**FitMesh mobile** is Flutter. One codebase targeting Android phone and Wear OS: same business logic, UI adapted for the small screen. The data layer talks directly to Supabase over REST: no proprietary SDK in the middle, just `http` and the generated types.
 
 **FitMesh backend** is Postgres on Supabase. Row-level security enabled on every user-facing table, Edge Functions for incoming webhooks. Nothing exotic: the real value is having a proper relational database from day one, with no forced migrations later when the schema grows.
 
@@ -41,4 +42,10 @@ The consistency across the three projects is the actual payoff. A type contract 
 
 > The right stack isn't the objectively best one. It's the one you can maintain alone for ten years.
 
-I'll revisit this post in a year. Let's see what changes.
+## Update, December 2026
+
+I promised to come back after a year. The foundation holds: FitMesh is still Flutter, the site is still Next.js, the database is still Postgres on Supabase, and I had no reason to change them.
+
+The news is an exception. I wrote [GhostLidar](/en/ghostlidar) and [Forma3D](/en/forma3d) natively, in Swift for iPhone and Java for Android. It is not a matter of taste: those apps live on sensors. LiDAR, RoomPlan, manual camera controls and neural processors differ from phone to phone, and a layer in between would have hidden exactly what I needed to see. The price is writing the same logic twice and keeping two versions aligned by hand.
+
+The rule I take from it: cross-platform as long as the app shows data, native when the app *is* the hardware. An example of what happens when two features compete for the same chip is in [measuring a room with LiDAR](/en/blog/measure-room-iphone-lidar).

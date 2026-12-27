@@ -41,6 +41,22 @@ const ROUTES_TO_AUDIT = [
   { path: "/en/privacy", expectLdTypes: ["Organization", "Person"] },
   { path: "/cookies", expectLdTypes: ["Organization", "Person"] },
   { path: "/en/cookies", expectLdTypes: ["Organization", "Person"] },
+  { path: "/ghostlidar", expectLdTypes: ["Organization", "Person", "FAQPage", "BreadcrumbList"] },
+  { path: "/ghostlidar/privacy", expectLdTypes: ["Organization", "Person", "BreadcrumbList"] },
+  { path: "/ghostlidar/termini", expectLdTypes: ["Organization", "Person", "BreadcrumbList"] },
+  { path: "/ghostlidar/assistenza", expectLdTypes: ["Organization", "Person", "BreadcrumbList"] },
+  { path: "/en/ghostlidar", expectLdTypes: ["Organization", "Person", "FAQPage", "BreadcrumbList"] },
+  { path: "/en/ghostlidar/privacy", expectLdTypes: ["Organization", "Person", "BreadcrumbList"] },
+  { path: "/en/ghostlidar/terms", expectLdTypes: ["Organization", "Person", "BreadcrumbList"] },
+  { path: "/en/ghostlidar/support", expectLdTypes: ["Organization", "Person", "BreadcrumbList"] },
+  { path: "/forma3d", expectLdTypes: ["Organization", "Person", "FAQPage", "BreadcrumbList"] },
+  { path: "/forma3d/privacy", expectLdTypes: ["Organization", "Person", "BreadcrumbList"] },
+  { path: "/forma3d/termini", expectLdTypes: ["Organization", "Person", "BreadcrumbList"] },
+  { path: "/forma3d/assistenza", expectLdTypes: ["Organization", "Person", "BreadcrumbList"] },
+  { path: "/en/forma3d", expectLdTypes: ["Organization", "Person", "FAQPage", "BreadcrumbList"] },
+  { path: "/en/forma3d/privacy", expectLdTypes: ["Organization", "Person", "BreadcrumbList"] },
+  { path: "/en/forma3d/terms", expectLdTypes: ["Organization", "Person", "BreadcrumbList"] },
+  { path: "/en/forma3d/support", expectLdTypes: ["Organization", "Person", "BreadcrumbList"] },
 ];
 
 function parseArgs(argv: string[]): Args {

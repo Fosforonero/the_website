@@ -21,7 +21,25 @@ export type BlogPostMeta = {
   readingMinutes: number;
   locale: Locale;
   draft: boolean;
+  /** Optional: questions answered at the end of the article (also FAQPage JSON-LD) */
+  faq?: { q: string; a: string }[];
+  /** Optional: papers listed at the end of the article (also JSON-LD citation) */
+  sources?: { name: string; url: string }[];
+  /** Optional: app the article is about */
+  about?: { name: string; path: string };
 };
+
+// Reads the optional structured fields; anything malformed is dropped, not guessed.
+function extras(data: Record<string, unknown>): Pick<BlogPostMeta, "faq" | "sources" | "about"> {
+  const list = (v: unknown, a: string, b: string) =>
+    Array.isArray(v) ? v.filter((x) => typeof x?.[a] === "string" && typeof x?.[b] === "string") : undefined;
+  const about = data.about as { name?: unknown; path?: unknown } | undefined;
+  return {
+    faq: list(data.faq, "q", "a"),
+    sources: list(data.sources, "name", "url"),
+    about: typeof about?.name === "string" && typeof about?.path === "string" ? { name: about.name, path: about.path } : undefined,
+  };
+}
 
 export type BlogPost = BlogPostMeta & {
   content: string;
@@ -37,6 +55,14 @@ const HIDE_DRAFTS = process.env.NODE_ENV === "production";
 // counterpart in the other language so hreflang / canonical alternates point to
 // the page that actually exists (most articles share one slug across languages).
 const SLUG_ALTERNATES: Record<string, string> = {
+  "fantasmi-infrasuoni-sensori-telefono": "ghosts-infrasound-phone-sensors",
+  "ghosts-infrasound-phone-sensors": "fantasmi-infrasuoni-sensori-telefono",
+  "visione-notturna-telefono-somma-fotogrammi": "phone-night-vision-frame-stacking",
+  "phone-night-vision-frame-stacking": "visione-notturna-telefono-somma-fotogrammi",
+  "sonar-telefono-ultrasuoni": "phone-ultrasound-sonar",
+  "phone-ultrasound-sonar": "sonar-telefono-ultrasuoni",
+  "misurare-stanza-lidar-iphone": "measure-room-iphone-lidar",
+  "measure-room-iphone-lidar": "misurare-stanza-lidar-iphone",
   "splitvote-account-opzionali": "splitvote-optional-accounts",
   "splitvote-optional-accounts": "splitvote-account-opzionali",
   "splitvote-architettura-nextjs-redis-supabase": "splitvote-architecture-nextjs-redis-supabase",
@@ -81,6 +107,7 @@ export async function getAllPosts(locale: Locale): Promise<BlogPostMeta[]> {
         readingMinutes: Math.max(1, Math.round(rt.minutes)),
         locale,
         draft: data.draft === true,
+        ...extras(data),
       } satisfies BlogPostMeta;
     }),
   );
@@ -109,6 +136,7 @@ export async function getPost(locale: Locale, slug: string): Promise<BlogPost | 
       readingMinutes: Math.max(1, Math.round(rt.minutes)),
       locale,
       draft: data.draft === true,
+      ...extras(data),
       content,
     };
   } catch {

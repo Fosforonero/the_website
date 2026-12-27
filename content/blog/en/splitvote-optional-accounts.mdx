@@ -3,6 +3,8 @@ title: "SplitVote: vote without an account"
 excerpt: "In SplitVote, voters don't need to create an account. Accounts exist, but they're only useful to poll creators who want to track their polls over time."
 date: "2026-05-23"
 tag: "SplitVote"
+image: "/blog/splitvote/splitvote-redis-realtime-nextjs-supabase.webp"
+imageAlt: "SplitVote illustration showing real-time votes collected without asking participants to register an account"
 ---
 
 SplitVote is a tool for group decisions: "where do we eat tonight?", "which logo do we go with?", "should we vote yes on this proposal?". The typical use case is one-off, inside a group chat, with people who may never open the app again.
@@ -26,12 +28,14 @@ For a quick-poll tool, the first drop-off point is forced sign-up on the voting 
 
 ## How it works without an account, in practice
 
-When a voter opens the poll link, the system generates a **one-time token** embedded in the URL and stored in `localStorage` on their device. That token is anonymous — no name, no email, no identifying data. It does exactly one thing: prevent the same person from voting twice on the same poll.
+When a voter opens the poll link, the system generates a **one-time token** embedded in the URL and stored in `localStorage` on their device. That token is anonymous: no name, no email, no identifying data. It does exactly one thing: prevent the same person from voting twice on the same poll.
 
 There's no user record on the server side. The server knows "someone with this token has already voted", not who that someone is.
 
-For poll creators who choose to stay anonymous, the logic is similar: they get a **management token** in the URL generated at creation time. That URL is their key to edit the poll, watch the results come in, and close it. If they lose it, there's no recovery — but that's a deliberate trade-off, not an oversight.
+For poll creators who choose to stay anonymous, the logic is similar: they get a **management token** in the URL generated at creation time. That URL is their key to edit the poll, watch the results come in, and close it. If they lose it, there's no recovery, but that's a deliberate trade-off, not an oversight.
 
-It's a simple system. No delegating identity to third parties, no sessions, no data accumulated that doesn't need to exist. For SplitVote's use case — fast votes, informal settings — it's exactly as much as the job requires.
+It's a simple system. No delegating identity to third parties, no sessions, no data accumulated that doesn't need to exist. For SplitVote's use case (fast votes, informal settings) it's exactly as much as the job requires.
+
+This article is about the product choice. If you want to see what is underneath, the counters in Redis, the history in Postgres and the bugs that cost me the most time, the technical detail is in [how I built SplitVote](/en/blog/splitvote-architecture-nextjs-redis-supabase).
 
 > Accounts-everywhere by default is the easy choice, but rarely the right one. Accounts-where-they-add-value takes more work, but removes friction where it matters.
